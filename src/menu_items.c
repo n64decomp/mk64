@@ -5978,7 +5978,11 @@ void render_custom_overlay(void) {
 
     // version / date (smaller) - left-aligned to start under 'KART'
 
-    print_text1_left(x + 0x78, y + 0x06, "TE V2026-12-11 1.7b", 0, 0.65f, 0.65f);
+#ifdef NETPLAY
+    print_text1_left(x + 0x78, y + 0x06, "TE V2026-12-13 NETPLAY 1.8b", 0, 0.65f, 0.65f);
+#else
+    print_text1_left(x + 0x78, y + 0x06, "TE V2026-12-13 1.8b", 0, 0.65f, 0.65f);
+#endif
 
     // option name placeholders (second column) and values (third column)
     for (i = 0; i < CUSTOM_MENU_ROWS; i++) {

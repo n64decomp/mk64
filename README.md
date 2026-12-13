@@ -46,6 +46,12 @@ Mario Kart 64 ROM hack with additional settings and enhancements, with a focus o
 This repository does not contain assets. Compiling requires asset extraction from a prior copy of the game.
 Please view the [decomp project](https://github.com/n64decomp/mk64) for details on how to get started.
 
+### Netplay version
+By default, this project builds the non-netplay version of the ROM.
+If you previously built the non-netplay version and wish to switch to the netplay version (or vice-versa) you'll first need to make
+a clean build with `make clean`.
+The netplay version of the ROM can be built by including the `NETPLAY` flag (i.e. `make -j NETPLAY=1`).
+
 ## Ideas/Suggestions
 Planned enhancements and fixes can be found on the [issues page](https://github.com/LukeDischiave/mk64-tournament-edition-decomp/issues).  
 If you have ideas or suggestions, please open an issue or reach out to Climatee or zserf to discuss.

@@ -35,6 +35,9 @@ DEBUG ?= 0
 # Avoid undefined behavior. Enables shiftability when making changes
 AVOID_UB ?= 1
 
+# Create netplay version of rom when enabled
+NETPLAY ?= 0
+
 # Compile with GCC
 GCC ?= 0
 
@@ -64,6 +67,10 @@ endif
 
 ifeq ($(AVOID_UB),1)
   DEFINES += AVOID_UB=1
+endif
+
+ifeq ($(NETPLAY),1)
+  DEFINES += NETPLAY=1
 endif
 
 TARGET := mk64.$(VERSION)
