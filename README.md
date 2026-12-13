@@ -56,8 +56,8 @@ The easiest way to get started with Turbo Edition is through the use of patches.
 
 | Description        | File name (Recommended)    | Patch              | MD5 Checksum                                           |
 |--------------------|----------------------------|-------------------------|--------------------------------------------------------|
-| Turbo Edition (TE) | MK64 Turbo v1.8b.z64       | [mk64-TE-v1.8b.ips](patches/mk64-TE-v1.8b)        | 299B6B445B6B356DB8DA05795C233BBB |
-| TE Netplay         | MK64 Turbo Net v1.8b.z64   | [mk64-TE-net-v1.8b.ips](patches/mk64-TE-net-v1.8b)| FC0813708698D27C24A73E0FE94EE479 |
+| Turbo Edition (TE) | MK64 Turbo v1.8b.z64       | [mk64-TE-v1.8b.ips](patches/mk64-TE-v1.8b.ips)        | 299B6B445B6B356DB8DA05795C233BBB |
+| TE Netplay         | MK64 Turbo Net v1.8b.z64   | [mk64-TE-net-v1.8b.ips](patches/mk64-TE-net-v1.8b.ips)| FC0813708698D27C24A73E0FE94EE479 |
 
 4. Use ROM patching software to apply the patch. We use [Marc Robledo's website](https://www.marcrobledo.com/RomPatcher.js/) for this example
 - Click on "ROM file" and select your base ROM to load. Note you may verify that your file is as expected by checking the MD5 checksum that appears.
@@ -66,7 +66,7 @@ It should be 3A67D9986F54EB282924FCA4CD5F6DFF
 - Click "Apply patch"
 - This will create a ROM named `baserom.us (patched).z64`. If you wish to verify its accuracy, you may also refer to the table in step 3 for its MD5 checksum
 5. Rename the file (Required for online play)
-If you wish to play online, most software will expect all players to have a file with the same name. Please refer to the table in step 3 for recommended file names
+- If you wish to play online, most software will expect all players to have a file with the same name. Please refer to the table in step 3 for recommended file names
 
 Your copy of Turbo Edition is now ready to play. 
 
