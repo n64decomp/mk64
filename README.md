@@ -52,7 +52,7 @@ The easiest way to get started with Turbo Edition is through the use of patches.
 2. Choose which version of Turbo Edition you want to play.
  - Turbo Edition is intended for offline / in-person play
  - Turbo Edition Netplay is intended for use with emulators / online play
-3. Download the `.ips` patch file from the line corresponding to the version you've chosen
+3. In the below table, click the patch link for the version you've chosen. This will take you to a Github page where you can download the `.ips` patch file.
 
 | Description        | File name (Recommended)    | Patch              | MD5 Checksum                                           |
 |--------------------|----------------------------|-------------------------|--------------------------------------------------------|
