@@ -43,10 +43,38 @@ Mario Kart 64 ROM hack with additional settings and enhancements, with a focus o
   - Include ability to adjust VS scores if all players hold L + R bumpers and use C-UP and C-DOWN to adjust scores
 
 ## Getting Started
-This repository does not contain assets. Compiling requires asset extraction from a prior copy of the game.
+This repository does not contain assets. Building requires a prior copy of the US version of Mario Kart 64.
+
+### Using patches
+The easiest way to get started with Turbo Edition is through the use of patches.
+
+1. Locate your US edition of Mario Kart 64 on your computer. In these instruction we will call this file `baserom.us.z64`, but your file may have a different name.
+2. Choose which version of Turbo Edition you want to play.
+ - Turbo Edition is intended for offline / in-person play
+ - Turbo Edition Netplay is intended for use with emulators / online play
+3. In the below table, click the patch link for the version you've chosen. This will take you to a Github page where you can download the `.ips` patch file.
+
+| Description        | File name (Recommended)    | Patch              | MD5 Checksum                                           |
+|--------------------|----------------------------|-------------------------|--------------------------------------------------------|
+| Turbo Edition (TE) | MK64 Turbo v1.8b.z64       | [mk64-TE-v1.8b.ips](patches/mk64-TE-v1.8b.ips)        | 299B6B445B6B356DB8DA05795C233BBB |
+| TE Netplay         | MK64 Turbo Net v1.8b.z64   | [mk64-TE-net-v1.8b.ips](patches/mk64-TE-net-v1.8b.ips)| FC0813708698D27C24A73E0FE94EE479 |
+
+4. Use ROM patching software to apply the patch. We use [Marc Robledo's website](https://www.marcrobledo.com/RomPatcher.js/) for this example
+- Click on "ROM file" and select your base ROM to load. Note you may verify that your file is as expected by checking the MD5 checksum that appears.
+It should be 3A67D9986F54EB282924FCA4CD5F6DFF
+- Click "Patch file" and select the patch you downloaded in step 3.
+- Click "Apply patch"
+- This will create a ROM named `baserom.us (patched).z64`. If you wish to verify its accuracy, you may also refer to the table in step 3 for its MD5 checksum
+5. Rename the file (Required for online play)
+- If you wish to play online, most software will expect all players to have a file with the same name. Please refer to the table in step 3 for recommended file names
+
+Your copy of Turbo Edition is now ready to play. 
+
+### Building locally
+
 Please view the [decomp project](https://github.com/n64decomp/mk64) for details on how to get started.
 
-### Netplay version
+#### Netplay version
 By default, this project builds the non-netplay version of the ROM.
 If you previously built the non-netplay version and wish to switch to the netplay version (or vice-versa) you'll first need to make
 a clean build with `make clean`.
