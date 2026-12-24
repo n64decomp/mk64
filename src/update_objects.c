@@ -448,7 +448,7 @@ void func_800729EC(s32 objectIndex) {
 
     if (gCurrentCourseId != COURSE_YOSHI_VALLEY) {
         for (i = 0; i < gPlayerCount; i++) {
-            playerHUD[i].unk_81 = temp_v1;
+            playerHUD[i].bHideRank = temp_v1;
         }
     }
     func_8005AB20();

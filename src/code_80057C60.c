@@ -2621,7 +2621,7 @@ void func_8005CB60(s32 playerId, s32 lapCount) {
                         D_80165800[playerId] = 0;
                     }
                     if (gCurrentCourseId == COURSE_YOSHI_VALLEY) {
-                        playerHUD[playerId].unk_81 = 1;
+                        playerHUD[playerId].bHideRank = 1;
                     }
                     playerHUD[playerId].lap1CompletionTimeX = 0x0140;
                     playerHUD[playerId].lap2CompletionTimeX = 0x01E0;
