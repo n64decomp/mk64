@@ -6,6 +6,19 @@
 #include <actor_types.h>
 #include "camera.h"
 
+union ActorList {
+    struct {
+        struct Actor gDummyActor;
+        struct Actor gActorList[ACTOR_LIST_SIZE];
+    };
+    struct Actor storage[ACTOR_LIST_SIZE + 1];
+};
+
+extern union ActorList gActorListStorage;
+
+#define gDummyActor (gActorListStorage.gDummyActor)
+#define gActorList (gActorListStorage.gActorList)
+
 struct UnkStruct_800DC5EC {
     /* 0x00 */ struct Controller* controllers; // gControllers ptr 800F6910
     /* 0x04 */ Camera* camera;                 // Player camera ptr
