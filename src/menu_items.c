@@ -821,9 +821,7 @@ MkAnimation* D_800E7E14[] = {
     D_020020BC,
     D_020020CC,
     D_020020DC,
-};
-
-MkAnimation* D_800E7E20[] = {
+    // D_800E7E20
     D_020020DC, D_020020EC, D_020020FC, D_0200210C, D_0200210C,
 };
 
@@ -925,46 +923,150 @@ MenuTexture* gGlyphTextureLUT[] = {
     D_02002BE4,
     D_02002C0C,
     D_020031AC,
-};
-
-MenuTexture* D_800E7FF0[] = {
-    D_02003274, D_02002C34, D_020031D4, D_0200329C, D_02002C5C, D_020031FC, D_020032C4, D_02002C84, D_02003224,
-    D_020032EC, D_02002CAC, D_0200324C, D_02003314, D_02002CD4, D_02002CFC, D_02002D24, D_02002D4C, D_02002D74,
-    D_0200333C, D_02002D9C, D_02003364, D_02002DC4, D_0200338C, D_02002DEC, D_02002E14, D_02002E3C, D_02002E64,
-    D_02002E8C, D_02002EB4, D_02002EDC, D_02002F04, D_02002F2C, D_020033DC, D_02003404, D_0200342C, D_02003454,
-    D_0200347C, D_020034A4, D_020034CC, D_020034F4, D_0200351C, D_02003544, D_0200356C, D_02003BD4,
-};
-
-MenuTexture* D_800E80A0[] = {
-    D_02003594, D_02003BFC, D_020035BC, D_02003C24, D_020035E4, D_02003C4C, D_0200360C, D_02003C74,
-    D_02003634, D_02003C9C, D_0200365C, D_02003CC4, D_02003684, D_02003CEC, D_020036AC, D_02003D14,
-    D_020036D4, D_02003D3C, D_020036FC, D_02003D64, D_02003724, D_02003D8C, D_02004034, D_0200374C,
-    D_02003DB4, D_02003774, D_02003DDC, D_0200379C, D_02003E04,
-};
-
-MenuTexture* D_800E8114[] = {
-    D_020037C4, D_020037EC, D_02003814, D_0200383C, D_02003864, D_0200388C, D_02003E2C, D_02003EF4,
-    D_020038B4, D_02003E54, D_02003F1C, D_020038DC, D_02003E7C, D_02003F44, D_02003904, D_02003EA4,
-    D_02003F6C, D_0200392C, D_02003ECC, D_02003F94, D_02003954, D_0200397C, D_020039A4, D_020039CC,
-};
-
-MenuTexture* D_800E8174[] = {
+    D_02003274,
+    D_02002C34,
+    D_020031D4,
+    D_0200329C,
+    D_02002C5C,
+    D_020031FC,
+    D_020032C4,
+    D_02002C84,
+    D_02003224,
+    D_020032EC,
+    D_02002CAC,
+    D_0200324C,
+    D_02003314,
+    D_02002CD4,
+    D_02002CFC,
+    D_02002D24,
+    D_02002D4C,
+    D_02002D74,
+    D_0200333C,
+    D_02002D9C,
+    D_02003364,
+    D_02002DC4,
+    D_0200338C,
+    D_02002DEC,
+    D_02002E14,
+    D_02002E3C,
+    D_02002E64,
+    D_02002E8C,
+    D_02002EB4,
+    D_02002EDC,
+    D_02002F04,
+    D_02002F2C,
+    D_020033DC,
+    D_02003404,
+    D_0200342C,
+    D_02003454,
+    D_0200347C,
+    D_020034A4,
+    D_020034CC,
+    D_020034F4,
+    D_0200351C,
+    D_02003544,
+    D_0200356C,
+    D_02003BD4,
+    D_02003594,
+    D_02003BFC,
+    D_020035BC,
+    D_02003C24,
+    D_020035E4,
+    D_02003C4C,
+    D_0200360C,
+    D_02003C74,
+    D_02003634,
+    D_02003C9C,
+    D_0200365C,
+    D_02003CC4,
+    D_02003684,
+    D_02003CEC,
+    D_020036AC,
+    D_02003D14,
+    D_020036D4,
+    D_02003D3C,
+    D_020036FC,
+    D_02003D64,
+    D_02003724,
+    D_02003D8C,
+    D_02004034,
+    D_0200374C,
+    D_02003DB4,
+    D_02003774,
+    D_02003DDC,
+    D_0200379C,
+    D_02003E04,
+    D_020037C4,
+    D_020037EC,
+    D_02003814,
+    D_0200383C,
+    D_02003864,
+    D_0200388C,
+    D_02003E2C,
+    D_02003EF4,
+    D_020038B4,
+    D_02003E54,
+    D_02003F1C,
+    D_020038DC,
+    D_02003E7C,
+    D_02003F44,
+    D_02003904,
+    D_02003EA4,
+    D_02003F6C,
+    D_0200392C,
+    D_02003ECC,
+    D_02003F94,
+    D_02003954,
+    D_0200397C,
+    D_020039A4,
+    D_020039CC,
     D_020039F4,
     D_02003FBC,
-};
+    D_02003A1C,
+    D_02003FE4,
+    D_02003A44,
+    D_0200400C,
+    D_02003A6C,
+    D_02003A94,
+    D_02003ABC,
+    D_02003AE4,
+    D_02003B0C,
+    D_02003B34,
+    D_02003B5C,
+    D_02003B84,
+    D_02003BAC,
+    D_0200405C,
+    D_02004084,
+    D_020040AC,
+    D_020040D4,
+    D_020040FC,
+    D_020043CC,
+    D_02004444,
+    D_0200437C,
+    D_020043F4,
+    D_02004124,
+    D_0200414C,
+    D_02004174,
+    D_0200419C,
+    D_020041C4,
+    D_020041EC,
+    D_02004214,
+    D_0200423C,
+    D_02004264,
+    D_0200428C,
+    D_020042B4,
+    D_020042DC,
+    D_02004354,
+    D_020043A4,
+    D_0200441C,
+    D_0200446C,
+    D_02004494,
+    D_020044BC,
+    D_02004304,
+    D_0200432C,
+    D_020044E4,
+    D_0200450C,
 
-MenuTexture* D_800E817C[] = {
-    D_02003A1C, D_02003FE4, D_02003A44, D_0200400C, D_02003A6C, D_02003A94, D_02003ABC, D_02003AE4, D_02003B0C,
-    D_02003B34, D_02003B5C, D_02003B84, D_02003BAC, D_0200405C, D_02004084, D_020040AC, D_020040D4, D_020040FC,
-    D_020043CC, D_02004444, D_0200437C, D_020043F4, D_02004124, D_0200414C, D_02004174, D_0200419C,
-};
-
-MenuTexture* D_800E81E4[] = {
-    D_020041C4, D_020041EC, D_02004214, D_0200423C, D_02004264, D_0200428C, D_020042B4, D_020042DC, D_02004354,
-    D_020043A4, D_0200441C, D_0200446C, D_02004494, D_020044BC, D_02004304, D_0200432C, D_020044E4, D_0200450C,
-};
-
-MenuTexture* D_800E822C[] = {
     seg2_textureFontComma,
     D_0200455C,
 };
@@ -978,24 +1080,30 @@ MenuTexture* D_800E8234[] = {
 MenuTexture* D_800E8254[] = {
     seg2_game_select_texture, seg2_menu_1p_column, seg2_menu_2p_column, seg2_menu_3p_column,
     seg2_menu_4p_column,      D_0200487C,          gTextureMenuLOption, seg2_textureMenuRData,
-};
+//};
 
 // CC textures
-MenuTexture* D_800E8274[] = {
+// MenuTexture* D_800E8274[] = {
     seg2_50_CC_texture,
     seg2_100_CC_texture,
     seg2_150_CC_texture,
     seg2_extra_CC_texture,
-};
+// D_800E8284
+    D_020049BC, seg2_menu_no_item_texture,
 
-// Versus and battle textures
-MenuTexture* D_800E8284[] = { D_020049BC, seg2_menu_no_item_texture };
-
-// Time trials begin and data textures
-MenuTexture* D_800E828C[] = {
+    // D_800E828C[] = {
     D_020049E4,
     seg2_data_texture,
 };
+
+// Versus and battle textures
+//MenuTexture* D_800E8284[] = { D_020049BC, seg2_menu_no_item_texture };
+
+// Time trials begin and data textures
+// MenuTexture* D_800E828C[] = {
+//     D_020049E4,
+//     seg2_data_texture,
+// };
 
 // Duplicates of the above 3 arrays
 // CC textures
@@ -5544,7 +5652,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case 0x17:
         case MAIN_MENU_TIME_TRIALS_BEGIN:
         case MAIN_MENU_TIME_TRIALS_DATA:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E8274[type - 0x12]), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E8254[type - 0xA]), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_UI_1P_GAME:
         case MENU_ITEM_UI_2P_GAME:
@@ -5619,7 +5727,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             menuItem->param1 = (s32) gCupSelection;
             menuItem->param2 = func_800B54C0(gCupSelection, gCCSelection);
             menuItem->D_8018DEE0_index = animate_character_select_menu(
-                segmented_to_virtual_dupe_2(D_800E7E20[((gCCSelection / 2) * 4) - menuItem->param2]));
+                segmented_to_virtual_dupe_2(D_800E7E14[((gCCSelection / 2) * 4) - menuItem->param2 + 3]));
             menuItem->column = D_800E7268[0].column;
             menuItem->row = D_800E7268[0].row;
             break;
@@ -10461,7 +10569,7 @@ void func_800AB9B0(MenuItem* arg0) {
         arg0->param1 = gCupSelection;
         arg0->param2 = func_800B54C0((s32) gCupSelection, gCCSelection);
         func_8009A594(arg0->D_8018DEE0_index, 0,
-                      segmented_to_virtual_dupe_2(D_800E7E20[((gCCSelection / 2) * 4) - arg0->param2]));
+                      segmented_to_virtual_dupe_2(D_800E7E14[((gCCSelection / 2) * 4) - arg0->param2 + 3]));
         arg0->column = (s32) D_800E7268->column;
         arg0->row = D_800E7268->row;
     }
