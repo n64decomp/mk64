@@ -69,8 +69,7 @@ struct_8018E768_entry D_8018E768[D_8018E768_SIZE];
 s32 gCycleFlashMenu;
 s8 gTransitionType[5];
 u32 gTransitionDuration[5];
-u32 gCurrentTransitionTime[4];
-s32 D_8018E7E0;
+u32 gCurrentTransitionTime[5];
 struct UnkStruct_8018E7E8 D_8018E7E8[D_8018E7E8_SIZE];
 struct UnkStruct_8018E7E8 D_8018E810[D_8018E810_SIZE];
 s8 D_8018E838[4]; // Import to C was required for matching.
@@ -5316,7 +5315,7 @@ void func_8009DEF8(u32 arg0, u32 arg1) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0xFFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
@@ -5338,7 +5337,7 @@ void func_8009DF8C(u32 arg0, u32 arg1) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0xFFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
@@ -5395,7 +5394,7 @@ void func_8009E0F0(s32 arg0) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0x000000FF;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
         for (var_v0 = 0; var_v0 < 0x4B0; var_v0++) {
             sTKMK00_LowResBuffer[var_v0] = 0;
         }
@@ -5409,7 +5408,7 @@ void func_8009E17C(u32 arg0) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0x000000FFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
