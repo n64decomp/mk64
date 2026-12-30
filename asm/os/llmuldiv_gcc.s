@@ -98,3 +98,71 @@ glabel __divdi3
     jr    $ra
      dsra32 $v0, $v0, 0
 
+glabel __ashrdi3
+     bnez    $a2, .LASHRDI_BNEZ
+     li      $v0,32
+     move    $v0,$a0
+     jr      $ra
+     move    $v1,$a1
+.LASHRDI_BNEZ:
+     subu    $v0,$v0,$a2
+     bgtz    $v0, .LASHRDI_BGTZ
+     srav    $t0,$a0,$a2
+     sra     $t0,$a0,0x1f
+     negu    $v0,$v0
+     j       .LASHRDI_J
+     srav    $t1,$a0,$v0
+.LASHRDI_BGTZ:
+     sllv    $v1,$a0,$v0
+     srlv    $v0,$a1,$a2
+     or      $t1,$v0,$v1
+.LASHRDI_J:
+     move    $v0,$t0
+     jr      $ra
+     move    $v1,$t1
+
+glabel __lshrdi3
+    bnez    $a2, .LSHRDI_BNEZ
+    li      $v0,32
+    move    $v0,$a0
+    jr      $ra
+    move    $v1,$a1
+.LSHRDI_BNEZ:
+    subu    $v0,$v0,$a2
+    bgtz    $v0, .LSHRDI_BGTZ
+    srlv    $t0,$a0,$a2
+    move    $t0,$zero
+    negu    $v0,$v0
+    j       .LSHRDI_J
+    srlv    $t1,$a0,$v0
+.LSHRDI_BGTZ:
+    sllv    $v1,$a0,$v0
+    srlv    $v0,$a1,$a2
+    or      $t1,$v0,$v1
+.LSHRDI_J:
+    move    $v0,$t0
+    jr      $ra
+    move    $v1,$t1
+
+glabel __ashldi3
+    bnez    $a2, .ASHLDI_BNEZ
+    li      $v0,32
+    move    $v0,$a0
+    jr      $ra
+    move    $v1,$a1
+.ASHLDI_BNEZ:
+    subu    $v0,$v0,$a2
+    bgtz    $v0, .ASHLDI_BGTZ
+    sllv    $t1,$a1,$a2
+    move    $t1,$zero
+    negu    $v0,$v0
+    j       .ASHLDI_J
+    sllv    $t0,$a1,$v0
+.ASHLDI_BGTZ:
+    srlv    $v1,$a1,$v0
+    sllv    $v0,$a0,$a2
+    or      $t0,$v0,$v1
+.ASHLDI_J:
+    move    $v0,$t0
+    jr      $ra
+    move    $v1,$t1
