@@ -6,7 +6,7 @@
 #include "main.h"
 
 // This prevents passing RAM addresses into this function on GCC
-#if __GCC__
+#ifdef __GNUC__
 #define segmented_to_virtual_gcc(addr) ((void*)(addr))
 #define segmented_to_virtual_gcc_2(addr) ((void*)(addr))
 #else
