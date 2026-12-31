@@ -1,13 +1,15 @@
 # This file is auto-generated. DO NOT MODIFY!
 
 SAFE_C_FILES :=    \
+    build/us/src/menu_items.o    \
+    build/us/src/menu_items.jp.o    \
+    build/us/src/menus.o   \
     build/us/src/camera.o    \
     build/us/src/spawn_players.o    \
     build/us/src/code_8003DC40.o    \
     build/us/src/code_80091440.o    \
     build/us/src/effects.o    \
     build/us/src/code_80057C60_var.o    \
-    build/us/src/menu_items.o    \
     build/us/src/code_800029B0.o    \
     build/us/src/animation.o    \
     build/us/src/player_controller.o    \
