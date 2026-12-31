@@ -146,7 +146,13 @@ f32 D_8015F8E8;
 s16 gPlayerPositionLUT[8]; // Player index at each position
 u16 gNumPermanentActors;
 
+#ifdef AVOID_UB
 union ActorList gActorListStorage;
+#else
+s32 code_800029B0_bss_pad2[44];
+struct Actor gActorList[ACTOR_LIST_SIZE];
+#endif
+
 
 //! @warning todo: Is this apart of the actor array?
 UNUSED u8 D_80162578[sizeof(struct Actor)];
