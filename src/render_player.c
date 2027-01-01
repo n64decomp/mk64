@@ -557,9 +557,7 @@ u16** gKartWheels1[] = { (u16**) gKartMarioWheels1, (u16**) gKartLuigiWheels1, (
                          (u16**) gKartToadWheels1,  (u16**) gKartDKWheels1,    (u16**) gKartWarioWheels1,
                          (u16**) gKartPeachWheels1, (u16**) gKartBowserWheels1 };
 
-s32 D_800DDE74[] = { 96, 128, 192, 256, 288, 384, 512, 544, 576 };
-
-s32 maybeCompilerPadding = 0;
+s32 D_800DDE74[] = { 96, 128, 192, 256, 288, 384, 512, 544, 576, 0};
 
 void render_players_on_screen_two(void) {
     gPlayersToRenderCount = 0;
@@ -1772,7 +1770,20 @@ void func_80026A48(Player* player, s8 playerIndex) {
     if ((temp_f0 <= 1.0f) || (gIsPlayerTripleBButtonCombo[playerIndex] == true)) {
         player->tyreSpeed = 0;
     } else {
+#ifdef AVOID_UB
+        s32 temp = (s32) (temp_f0 / 12.0f);
+        //! @warning This condition prevents an array overflow.
+        // It's possible on hardware the tyres stop spinning despite that the player is still moving.
+        // This clamps the value to the last element of D_800DDE74 preventing an array overflow/bug
+        // The ARRAY_COUNT is so if D_800DDE74 is changed, this fix automatically adjusts to the new size.
+        if (temp >= ARRAY_COUNT(D_800DDE74)) {
+            temp = ARRAY_COUNT(D_800DDE74) - 1;
+        }
+
+        player->tyreSpeed += D_800DDE74[temp];
+#else
         player->tyreSpeed += D_800DDE74[(s32) (temp_f0 / 12.0f)];
+#endif
     }
     if (player->tyreSpeed >= 0x400) {
         player->tyreSpeed = 0;
