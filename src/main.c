@@ -137,7 +137,10 @@ UNUSED u32 D_801502B8;
 UNUSED u32 D_801502BC;
 Mat4 D_801502C0;
 
+// Safe 8k bytes on the avoid_ub build
+#ifndef AVOID_UB
 s32 padding[2048];
+#endif
 
 u16 D_80152300[4];
 u16 D_80152308;
