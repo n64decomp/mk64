@@ -18,7 +18,6 @@ union ActorList {
 
 extern union ActorList gActorListStorage;
 
-
 #define gActorList (gActorListStorage.gActorList)
 #else
 extern struct Actor gActorList[ACTOR_LIST_SIZE];

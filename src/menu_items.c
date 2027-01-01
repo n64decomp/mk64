@@ -821,7 +821,11 @@ MkAnimation* D_800E7E14[] = {
     D_020020CC,
     D_020020DC,
     // D_800E7E20
-    D_020020DC, D_020020EC, D_020020FC, D_0200210C, D_0200210C,
+    D_020020DC,
+    D_020020EC,
+    D_020020FC,
+    D_0200210C,
+    D_0200210C,
 };
 
 MkAnimation* D_800E7E34[] = {
@@ -1077,14 +1081,21 @@ MenuTexture* D_800E8234[] = {
 };
 
 MenuTexture* D_800E8254[] = {
-    seg2_game_select_texture, seg2_menu_1p_column, seg2_menu_2p_column, seg2_menu_3p_column,
-    seg2_menu_4p_column,      D_0200487C,          gTextureMenuLOption, seg2_textureMenuRData,
+    seg2_game_select_texture,
+    seg2_menu_1p_column,
+    seg2_menu_2p_column,
+    seg2_menu_3p_column,
+    seg2_menu_4p_column,
+    D_0200487C,
+    gTextureMenuLOption,
+    seg2_textureMenuRData,
     seg2_50_CC_texture,
     seg2_100_CC_texture,
     seg2_150_CC_texture,
     seg2_extra_CC_texture,
     // Versus and battle textures
-    D_020049BC, seg2_menu_no_item_texture,
+    D_020049BC,
+    seg2_menu_no_item_texture,
     // Time trials begin and data textures
     D_020049E4,
     seg2_data_texture,
@@ -3179,8 +3190,9 @@ Gfx* func_80096CD8(Gfx* displayListHead, s32 xPos, s32 yPos, u32 width, u32 heig
                 if (rectXoffset == 0) {
                     break;
                 }
-            } else
+            } else {
                 rectXoffset = tileWidth;
+            }
 
             gDPLoadTextureTile(displayListHead++, (D_0B002A00 + random_int(128) * 2), G_IM_FMT_IA, G_IM_SIZ_16b, width,
                                height, x, y, x + rectXoffset, y + rectYoffset, 0, G_TX_WRAP, G_TX_WRAP, masks, maskt,
@@ -3551,8 +3563,12 @@ void* segmented_to_virtual_dupe(const void* addr) {
 #ifdef DEBUG
     // When passed a ram addr (0x80280000), gSegmentTable[0x80] reads from an empty array.
     // In GCC, this array is not there, a non-zero value is returned and the game crashes.
-    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr with no changes for gcc
-    if (((uintptr_t)addr & 0xF0000000) == 0x80000000) { osSyncPrintf("segmented_to_virtual_dupe passed illegal DRAM addr: 0x%X\n", addr); return (void*)addr; }
+    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr
+    // with no changes for gcc
+    if (((uintptr_t) addr & 0xF0000000) == 0x80000000) {
+        osSyncPrintf("segmented_to_virtual_dupe passed illegal DRAM addr: 0x%X\n", addr);
+        return (void*) addr;
+    }
 #endif
 
     return (void*) ((gSegmentTable[segment] + offset) + 0x80000000);
@@ -3565,8 +3581,12 @@ void* segmented_to_virtual_dupe_2(const void* addr) {
 #ifdef DEBUG
     // When passed a ram addr (0x80280000), gSegmentTable[0x80] reads from an empty array.
     // In GCC, this array is not there, a non-zero value is returned and the game crashes.
-    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr with no changes for gcc
-    if (((uintptr_t)addr & 0xF0000000) == 0x80000000) { osSyncPrintf("segmented_to_virtual_dupe_2 passed illegal DRAM addr: 0x%X\n", addr); return (void*)addr; }
+    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr
+    // with no changes for gcc
+    if (((uintptr_t) addr & 0xF0000000) == 0x80000000) {
+        osSyncPrintf("segmented_to_virtual_dupe_2 passed illegal DRAM addr: 0x%X\n", addr);
+        return (void*) addr;
+    }
 #endif
     return (void*) ((gSegmentTable[segment] + offset) + 0x80000000);
 }
@@ -3912,8 +3932,9 @@ void func_80099EC4(void) {
     var_s1 = D_8018E0E8;
     temp_s2 = var_s1->mk64Texture;
 
-    if (temp_s2 == NULL)
+    if (temp_s2 == NULL) {
         return;
+    }
 
     huh = temp_s2->size;
     if (huh != 0) {
@@ -3951,8 +3972,9 @@ void func_80099EC4(void) {
                    D_802BFB80.arraySize4[var_s1->unk6][var_s1->unk4 / 2][(var_s1->unk4 % 2) + 2].pixel_index_array);
         var_s1->mk64Texture = NULL;
         var_s1++;
-        if (var_s4 != 0)
+        if (var_s4 != 0) {
             break;
+        }
         osRecvMesg(&gDmaMesgQueue, &sp64, 1);
         if ((var_s1 + 1)->mk64Texture == NULL) {
             var_s4 += 1;
@@ -3975,8 +3997,9 @@ void func_80099EC4(void) {
                    D_802BFB80.arraySize4[var_s1->unk6][var_s1->unk4 / 2][(var_s1->unk4 % 2) + 2].pixel_index_array);
         var_s1->mk64Texture = NULL;
         var_s1++;
-        if (var_s4 != 0)
+        if (var_s4 != 0) {
             break;
+        }
         osRecvMesg(&gDmaMesgQueue, &sp64, 1);
     }
 }
@@ -5634,7 +5657,8 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             load_menu_img_comp_type(D_02004B74, LOAD_MENU_IMG_TKMK00_ONCE);
             convert_img_to_greyscale(0, 0x00000019);
             adjust_img_colour(0, SCREEN_WIDTH * SCREEN_HEIGHT, gBackgroundColor[type - MAIN_MENU_BACKGROUND].red,
-                              gBackgroundColor[type - MAIN_MENU_BACKGROUND].green, gBackgroundColor[type - MAIN_MENU_BACKGROUND].blue);
+                              gBackgroundColor[type - MAIN_MENU_BACKGROUND].green,
+                              gBackgroundColor[type - MAIN_MENU_BACKGROUND].blue);
             break;
         case MENU_ITEM_UI_OK:
             menuItem->param1 = 0x20;
@@ -5779,11 +5803,11 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case MENU_ITEM_TYPE_08B:
             load_menu_img_comp_type(
                 segmented_to_virtual_gcc(D_800E7D74[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
-                                                                    [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
+                                                                   [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
                 LOAD_MENU_IMG_MIO0_ONCE);
             load_menu_img_comp_type(
                 segmented_to_virtual_gcc(D_800E7DC4[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
-                                                                    [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
+                                                                   [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
                 LOAD_MENU_IMG_TKMK00_ONCE);
             load_menu_img_comp_type(segmented_to_virtual_gcc(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
@@ -6366,8 +6390,8 @@ void render_menus(MenuItem* arg0) {
                 if (arg0->state != 0) {
                     var_v1 = arg0->type - MENU_ITEM_TYPE_0B1;
                     one = D_800EFD64[gCharacterSelections[var_v1]];
-                    gDisplayListHead = render_menu_textures(
-                        gDisplayListHead, segmented_to_virtual_gcc(D_800E7D54[one]), arg0->column, arg0->row);
+                    gDisplayListHead = render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(D_800E7D54[one]),
+                                                            arg0->column, arg0->row);
                     func_8009A7EC(arg0->D_8018DEE0_index, arg0->column, arg0->row, var_v1, arg0->param1);
                     render_cursor_player(arg0, var_v1, 0x000000FF);
                 }
@@ -6693,8 +6717,8 @@ void render_cursor_player(MenuItem* arg0, s32 arg1, s32 arg2) {
     temp_v1 = &D_800E74A8[arg1];
     gDPSetPrimColor(gDisplayListHead++, 0, 0, temp_v1->red, temp_v1->green, temp_v1->blue, temp_v1->alpha);
     gDPSetEnvColor(gDisplayListHead++, arg2, arg2, arg2, 0x00);
-    gDisplayListHead = render_menu_textures(
-        gDisplayListHead, segmented_to_virtual_gcc(gMenuTexturesBorderPlayer[arg1]), arg0->column, arg0->row);
+    gDisplayListHead = render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(gMenuTexturesBorderPlayer[arg1]),
+                                            arg0->column, arg0->row);
 }
 
 void func_800A12BC(MenuItem* arg0, MenuTexture* arg1) {
@@ -8236,7 +8260,8 @@ void func_800A638C(MenuItem* arg0) {
     if (arg0->state >= 10) {
         for (var_s1 = 0; var_s1 < 4; var_s1++) {
             text_rainbow_effect(arg0->state - 0xA, var_s1, TEXT_GREEN);
-            print_text_mode_1(0x00000069, 0xAE + (0xF * var_s1), gTextPauseButton[var_s1 + 1], 0, 0.8f, 0.8f); // Where Retry, course change, etc printed
+            print_text_mode_1(0x00000069, 0xAE + (0xF * var_s1), gTextPauseButton[var_s1 + 1], 0, 0.8f,
+                              0.8f); // Where Retry, course change, etc printed
         }
         func_800A66A8(arg0, &D_800E7360[arg0->state - 10]);
     }
@@ -11175,7 +11200,8 @@ void func_800ACF40(MenuItem* arg0) {
             break;
         case 3:
             if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= D_800E8440[temp_a1]) {
-                func_8009A640(arg0->D_8018DEE0_index, 0, somePlayerIndex, segmented_to_virtual_gcc_2(D_800E83A0[temp_a1]));
+                func_8009A640(arg0->D_8018DEE0_index, 0, somePlayerIndex,
+                              segmented_to_virtual_gcc_2(D_800E83A0[temp_a1]));
                 arg0->state = 4;
             }
             break;

@@ -8,8 +8,8 @@
 // This prevents passing RAM addresses into this function on GCC
 // Which results in unaligned addr crashes
 #ifdef AVOID_UB
-#define segmented_to_virtual_gcc(addr) ((void*)(addr))
-#define segmented_to_virtual_gcc_2(addr) ((void*)(addr))
+#define segmented_to_virtual_gcc(addr) ((void*) (addr))
+#define segmented_to_virtual_gcc_2(addr) ((void*) (addr))
 #else
 #define segmented_to_virtual_gcc(addr) segmented_to_virtual_dupe(addr)
 #define segmented_to_virtual_gcc_2(addr) segmented_to_virtual_dupe_2(addr)
