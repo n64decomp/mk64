@@ -22,7 +22,10 @@
 #include <ultra64.h>
 #define FTOFRAC8(x) ((int) MIN(((x) * (128.0)), 127.0) & 0xff)
 
-void guLookAtReflectF(float mf[4][4], LookAt* l, float xEye, float yEye, float zEye, float xAt, float yAt, float zAt,
+
+void guLookAtReflectF(float mf[4][4], LookAt* l,
+                      float xEye, float yEye, float zEye,
+                      float xAt, float yAt, float zAt,
                       float xUp, float yUp, float zUp) {
     float len, xLook, yLook, zLook, xRight, yRight, zRight;
 
@@ -32,33 +35,30 @@ void guLookAtReflectF(float mf[4][4], LookAt* l, float xEye, float yEye, float z
     yLook = yAt - yEye;
     zLook = zAt - zEye;
 
-    /* Negate because positive Z is behind us: */
     len = -1.0 / sqrtf(xLook * xLook + yLook * yLook + zLook * zLook);
     xLook *= len;
     yLook *= len;
     zLook *= len;
 
-    /* Right = Up x Look */
-
     xRight = yUp * zLook - zUp * yLook;
     yRight = zUp * xLook - xUp * zLook;
     zRight = xUp * yLook - yUp * xLook;
+
     len = 1.0 / sqrtf(xRight * xRight + yRight * yRight + zRight * zRight);
     xRight *= len;
     yRight *= len;
     zRight *= len;
 
-    /* Up = Look x Right */
-
     xUp = yLook * zRight - zLook * yRight;
     yUp = zLook * xRight - xLook * zRight;
     zUp = xLook * yRight - yLook * xRight;
+
     len = 1.0 / sqrtf(xUp * xUp + yUp * yUp + zUp * zUp);
     xUp *= len;
     yUp *= len;
     zUp *= len;
 
-    /* reflectance vectors = Up and Right */
+    /* Reflectance vectors: Up and Right */
 
     l->l[0].l.dir[0] = FTOFRAC8(xRight);
     l->l[0].l.dir[1] = FTOFRAC8(yRight);
@@ -66,22 +66,9 @@ void guLookAtReflectF(float mf[4][4], LookAt* l, float xEye, float yEye, float z
     l->l[1].l.dir[0] = FTOFRAC8(xUp);
     l->l[1].l.dir[1] = FTOFRAC8(yUp);
     l->l[1].l.dir[2] = FTOFRAC8(zUp);
-    l->l[0].l.col[0] = 0x00;
-    l->l[0].l.col[1] = 0x00;
-    l->l[0].l.col[2] = 0x00;
-    l->l[0].l.pad1 = 0x00;
-    l->l[0].l.colc[0] = 0x00;
-    l->l[0].l.colc[1] = 0x00;
-    l->l[0].l.colc[2] = 0x00;
-    l->l[0].l.pad2 = 0x00;
-    l->l[1].l.col[0] = 0x00;
-    l->l[1].l.col[1] = 0x80;
-    l->l[1].l.col[2] = 0x00;
-    l->l[1].l.pad1 = 0x00;
-    l->l[1].l.colc[0] = 0x00;
-    l->l[1].l.colc[1] = 0x80;
-    l->l[1].l.colc[2] = 0x00;
-    l->l[1].l.pad2 = 0x00;
+
+    l->l[0].l.pad1 = 0;
+    l->l[1].l.pad1 = 0;
 
     mf[0][0] = xRight;
     mf[1][0] = yRight;
@@ -104,11 +91,14 @@ void guLookAtReflectF(float mf[4][4], LookAt* l, float xEye, float yEye, float z
     mf[3][3] = 1;
 }
 
-void guLookAtReflect(Mtx* m, LookAt* l, float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp,
-                     float yUp, float zUp) {
+void guLookAtReflect(Mtx* m, LookAt* l,
+                     float xEye, float yEye, float zEye,
+                     float xAt, float yAt, float zAt,
+                     float xUp, float yUp, float zUp) {
     float mf[4][4];
 
-    guLookAtReflectF(mf, l, xEye, yEye, zEye, xAt, yAt, zAt, xUp, yUp, zUp);
+    guLookAtReflectF(mf, l, xEye, yEye, zEye,
+                     xAt, yAt, zAt, xUp, yUp, zUp);
 
     guMtxF2L(mf, m);
 }

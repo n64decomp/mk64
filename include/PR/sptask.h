@@ -126,12 +126,12 @@ typedef u32 OSYieldResult;
  */
 #if (defined(F3DEX_GBI) || defined(F3DLP_GBI) || defined(F3DEX_GBI_2))
 #ifdef F3D_OLD
-#define OS_YIELD_DATA_SIZE 0xD00
+#define OS_YIELD_DATA_SIZE 0xC00
 #else
 #define OS_YIELD_DATA_SIZE 0xC00
 #endif
 #else
-#define OS_YIELD_DATA_SIZE 0x900
+#define OS_YIELD_DATA_SIZE 0xC00
 #endif
 
 //! @todo These defines shouldn't exist - PR/rcp.h has them properly defined (ultralib)
