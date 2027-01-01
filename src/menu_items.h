@@ -6,7 +6,8 @@
 #include "main.h"
 
 // This prevents passing RAM addresses into this function on GCC
-#ifdef __GNUC__
+// Which results in unaligned addr crashes
+#ifdef AVOID_UB
 #define segmented_to_virtual_gcc(addr) ((void*)(addr))
 #define segmented_to_virtual_gcc_2(addr) ((void*)(addr))
 #else
