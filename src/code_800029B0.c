@@ -149,7 +149,8 @@ u16 gNumPermanentActors;
 #ifdef AVOID_UB
 union ActorList gActorListStorage;
 #else
-s32 code_800029B0_bss_pad2[44];
+s32 code_800029B0_bss_pad2[16];
+struct Actor gDummyActor;
 struct Actor gActorList[ACTOR_LIST_SIZE];
 #endif
 
