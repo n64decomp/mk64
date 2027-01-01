@@ -14,6 +14,7 @@ SAFE_C_FILES :=    \
     build/us/src/animation.o    \
     build/us/src/player_controller.o    \
     build/us/src/cpu_vehicles_camera_path.o    \
+    build/us/src/cpu_vehicles_camera_path.jp.o    \
     build/us/src/profiler.o    \
     build/us/src/code_80086E70.o    \
     build/us/src/staff_ghosts.o    \
@@ -39,6 +40,7 @@ SAFE_C_FILES :=    \
     build/us/src/buffers/random.o    \
     build/us/src/buffers/memory_pool.o    \
     build/us/src/ending/credits.o    \
+    build/us/src/ending/credits.jp.o    \
     build/us/src/ending/code_80280000.o    \
     build/us/src/ending/ceremony_and_credits.o    \
     build/us/src/ending/dl_unk_80284EE0.o    \

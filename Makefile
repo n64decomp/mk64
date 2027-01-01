@@ -656,8 +656,11 @@ $(BUILD_DIR)/%.o: %.s $(MIO0_FILES) $(RAW_TEXTURE_FILES)
 
 $(EUC_JP_FILES:%.c=$(BUILD_DIR)/%.jp.o): CC := $(PYTHON) $(TOOLS_DIR)/asm_processor/build.py $(CC) -- $(AS) $(ASFLAGS) --
 
+# These files are forced to IDO compiler without this
 ifeq ($(GCC),1)
 $(BUILD_DIR)/src/menu_items.jp.o: CC := $(CROSS)gcc
+$(BUILD_DIR)/src/ending/credits.jp.o: CC := $(CROSS)gcc
+$(BUILD_DIR)/src/cpu_vehicles_camera_path.jp.o: CC := $(CROSS)gcc
 endif
 
 $(GLOBAL_ASM_O_FILES): CC := $(PYTHON) $(TOOLS_DIR)/asm_processor/build.py $(CC) -- $(AS) $(ASFLAGS) --
