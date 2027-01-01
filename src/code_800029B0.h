@@ -6,6 +6,24 @@
 #include <actor_types.h>
 #include "camera.h"
 
+// This enforces the dummy actor beside gActorList prevening a UB on gActorList[-1]
+#ifdef AVOID_UB
+union ActorList {
+    struct {
+        struct Actor gDummyActor;
+        struct Actor gActorList[ACTOR_LIST_SIZE];
+    };
+    struct Actor storage[ACTOR_LIST_SIZE + 1];
+};
+
+extern union ActorList gActorListStorage;
+
+
+#define gActorList (gActorListStorage.gActorList)
+#else
+extern struct Actor gActorList[ACTOR_LIST_SIZE];
+#endif
+
 struct UnkStruct_800DC5EC {
     /* 0x00 */ struct Controller* controllers; // gControllers ptr 800F6910
     /* 0x04 */ Camera* camera;                 // Player camera ptr

@@ -69,8 +69,7 @@ struct_8018E768_entry D_8018E768[D_8018E768_SIZE];
 s32 gCycleFlashMenu;
 s8 gTransitionType[5];
 u32 gTransitionDuration[5];
-u32 gCurrentTransitionTime[4];
-s32 D_8018E7E0;
+u32 gCurrentTransitionTime[5];
 struct UnkStruct_8018E7E8 D_8018E7E8[D_8018E7E8_SIZE];
 struct UnkStruct_8018E7E8 D_8018E810[D_8018E810_SIZE];
 s8 D_8018E838[4]; // Import to C was required for matching.
@@ -821,9 +820,7 @@ MkAnimation* D_800E7E14[] = {
     D_020020BC,
     D_020020CC,
     D_020020DC,
-};
-
-MkAnimation* D_800E7E20[] = {
+    // D_800E7E20
     D_020020DC, D_020020EC, D_020020FC, D_0200210C, D_0200210C,
 };
 
@@ -925,46 +922,150 @@ MenuTexture* gGlyphTextureLUT[] = {
     D_02002BE4,
     D_02002C0C,
     D_020031AC,
-};
-
-MenuTexture* D_800E7FF0[] = {
-    D_02003274, D_02002C34, D_020031D4, D_0200329C, D_02002C5C, D_020031FC, D_020032C4, D_02002C84, D_02003224,
-    D_020032EC, D_02002CAC, D_0200324C, D_02003314, D_02002CD4, D_02002CFC, D_02002D24, D_02002D4C, D_02002D74,
-    D_0200333C, D_02002D9C, D_02003364, D_02002DC4, D_0200338C, D_02002DEC, D_02002E14, D_02002E3C, D_02002E64,
-    D_02002E8C, D_02002EB4, D_02002EDC, D_02002F04, D_02002F2C, D_020033DC, D_02003404, D_0200342C, D_02003454,
-    D_0200347C, D_020034A4, D_020034CC, D_020034F4, D_0200351C, D_02003544, D_0200356C, D_02003BD4,
-};
-
-MenuTexture* D_800E80A0[] = {
-    D_02003594, D_02003BFC, D_020035BC, D_02003C24, D_020035E4, D_02003C4C, D_0200360C, D_02003C74,
-    D_02003634, D_02003C9C, D_0200365C, D_02003CC4, D_02003684, D_02003CEC, D_020036AC, D_02003D14,
-    D_020036D4, D_02003D3C, D_020036FC, D_02003D64, D_02003724, D_02003D8C, D_02004034, D_0200374C,
-    D_02003DB4, D_02003774, D_02003DDC, D_0200379C, D_02003E04,
-};
-
-MenuTexture* D_800E8114[] = {
-    D_020037C4, D_020037EC, D_02003814, D_0200383C, D_02003864, D_0200388C, D_02003E2C, D_02003EF4,
-    D_020038B4, D_02003E54, D_02003F1C, D_020038DC, D_02003E7C, D_02003F44, D_02003904, D_02003EA4,
-    D_02003F6C, D_0200392C, D_02003ECC, D_02003F94, D_02003954, D_0200397C, D_020039A4, D_020039CC,
-};
-
-MenuTexture* D_800E8174[] = {
+    D_02003274,
+    D_02002C34,
+    D_020031D4,
+    D_0200329C,
+    D_02002C5C,
+    D_020031FC,
+    D_020032C4,
+    D_02002C84,
+    D_02003224,
+    D_020032EC,
+    D_02002CAC,
+    D_0200324C,
+    D_02003314,
+    D_02002CD4,
+    D_02002CFC,
+    D_02002D24,
+    D_02002D4C,
+    D_02002D74,
+    D_0200333C,
+    D_02002D9C,
+    D_02003364,
+    D_02002DC4,
+    D_0200338C,
+    D_02002DEC,
+    D_02002E14,
+    D_02002E3C,
+    D_02002E64,
+    D_02002E8C,
+    D_02002EB4,
+    D_02002EDC,
+    D_02002F04,
+    D_02002F2C,
+    D_020033DC,
+    D_02003404,
+    D_0200342C,
+    D_02003454,
+    D_0200347C,
+    D_020034A4,
+    D_020034CC,
+    D_020034F4,
+    D_0200351C,
+    D_02003544,
+    D_0200356C,
+    D_02003BD4,
+    D_02003594,
+    D_02003BFC,
+    D_020035BC,
+    D_02003C24,
+    D_020035E4,
+    D_02003C4C,
+    D_0200360C,
+    D_02003C74,
+    D_02003634,
+    D_02003C9C,
+    D_0200365C,
+    D_02003CC4,
+    D_02003684,
+    D_02003CEC,
+    D_020036AC,
+    D_02003D14,
+    D_020036D4,
+    D_02003D3C,
+    D_020036FC,
+    D_02003D64,
+    D_02003724,
+    D_02003D8C,
+    D_02004034,
+    D_0200374C,
+    D_02003DB4,
+    D_02003774,
+    D_02003DDC,
+    D_0200379C,
+    D_02003E04,
+    D_020037C4,
+    D_020037EC,
+    D_02003814,
+    D_0200383C,
+    D_02003864,
+    D_0200388C,
+    D_02003E2C,
+    D_02003EF4,
+    D_020038B4,
+    D_02003E54,
+    D_02003F1C,
+    D_020038DC,
+    D_02003E7C,
+    D_02003F44,
+    D_02003904,
+    D_02003EA4,
+    D_02003F6C,
+    D_0200392C,
+    D_02003ECC,
+    D_02003F94,
+    D_02003954,
+    D_0200397C,
+    D_020039A4,
+    D_020039CC,
     D_020039F4,
     D_02003FBC,
-};
+    D_02003A1C,
+    D_02003FE4,
+    D_02003A44,
+    D_0200400C,
+    D_02003A6C,
+    D_02003A94,
+    D_02003ABC,
+    D_02003AE4,
+    D_02003B0C,
+    D_02003B34,
+    D_02003B5C,
+    D_02003B84,
+    D_02003BAC,
+    D_0200405C,
+    D_02004084,
+    D_020040AC,
+    D_020040D4,
+    D_020040FC,
+    D_020043CC,
+    D_02004444,
+    D_0200437C,
+    D_020043F4,
+    D_02004124,
+    D_0200414C,
+    D_02004174,
+    D_0200419C,
+    D_020041C4,
+    D_020041EC,
+    D_02004214,
+    D_0200423C,
+    D_02004264,
+    D_0200428C,
+    D_020042B4,
+    D_020042DC,
+    D_02004354,
+    D_020043A4,
+    D_0200441C,
+    D_0200446C,
+    D_02004494,
+    D_020044BC,
+    D_02004304,
+    D_0200432C,
+    D_020044E4,
+    D_0200450C,
 
-MenuTexture* D_800E817C[] = {
-    D_02003A1C, D_02003FE4, D_02003A44, D_0200400C, D_02003A6C, D_02003A94, D_02003ABC, D_02003AE4, D_02003B0C,
-    D_02003B34, D_02003B5C, D_02003B84, D_02003BAC, D_0200405C, D_02004084, D_020040AC, D_020040D4, D_020040FC,
-    D_020043CC, D_02004444, D_0200437C, D_020043F4, D_02004124, D_0200414C, D_02004174, D_0200419C,
-};
-
-MenuTexture* D_800E81E4[] = {
-    D_020041C4, D_020041EC, D_02004214, D_0200423C, D_02004264, D_0200428C, D_020042B4, D_020042DC, D_02004354,
-    D_020043A4, D_0200441C, D_0200446C, D_02004494, D_020044BC, D_02004304, D_0200432C, D_020044E4, D_0200450C,
-};
-
-MenuTexture* D_800E822C[] = {
     seg2_textureFontComma,
     D_0200455C,
 };
@@ -978,21 +1079,13 @@ MenuTexture* D_800E8234[] = {
 MenuTexture* D_800E8254[] = {
     seg2_game_select_texture, seg2_menu_1p_column, seg2_menu_2p_column, seg2_menu_3p_column,
     seg2_menu_4p_column,      D_0200487C,          gTextureMenuLOption, seg2_textureMenuRData,
-};
-
-// CC textures
-MenuTexture* D_800E8274[] = {
     seg2_50_CC_texture,
     seg2_100_CC_texture,
     seg2_150_CC_texture,
     seg2_extra_CC_texture,
-};
-
-// Versus and battle textures
-MenuTexture* D_800E8284[] = { D_020049BC, seg2_menu_no_item_texture };
-
-// Time trials begin and data textures
-MenuTexture* D_800E828C[] = {
+    // Versus and battle textures
+    D_020049BC, seg2_menu_no_item_texture,
+    // Time trials begin and data textures
     D_020049E4,
     seg2_data_texture,
 };
@@ -1961,10 +2054,10 @@ void print_text0(s32 column, s32 row, char* text, s32 tracking, f32 scaleX, f32 
         do {
             glyphIndex = char_to_glyph_index(text);
             if (glyphIndex >= 0) {
-                load_menu_img((MenuTexture*) segmented_to_virtual_dupe((const void*) gGlyphTextureLUT[glyphIndex]));
+                load_menu_img((MenuTexture*) segmented_to_virtual_gcc((const void*) gGlyphTextureLUT[glyphIndex]));
                 gDisplayListHead =
                     print_letter(gDisplayListHead,
-                                 (MenuTexture*) segmented_to_virtual_dupe((const void*) gGlyphTextureLUT[glyphIndex]),
+                                 (MenuTexture*) segmented_to_virtual_gcc((const void*) gGlyphTextureLUT[glyphIndex]),
                                  column + (stringWidth * scaleX), row, mode, scaleX, scaleY);
                 stringWidth += gGlyphDisplayWidth[glyphIndex] + tracking;
             } else if ((glyphIndex != -2) && (glyphIndex == -1)) {
@@ -2040,8 +2133,8 @@ void print_text1(s32 column, s32 row, char* text, s32 tracking, f32 scaleX, f32 
     while (*text != 0) {
         glyphIndex = char_to_glyph_index(text);
         if (glyphIndex >= 0) {
-            load_menu_img(segmented_to_virtual_dupe(gGlyphTextureLUT[glyphIndex]));
-            gDisplayListHead = print_letter(gDisplayListHead, segmented_to_virtual_dupe(gGlyphTextureLUT[glyphIndex]),
+            load_menu_img(segmented_to_virtual_gcc(gGlyphTextureLUT[glyphIndex]));
+            gDisplayListHead = print_letter(gDisplayListHead, segmented_to_virtual_gcc(gGlyphTextureLUT[glyphIndex]),
                                             column, row, sp60, scaleX, scaleY);
             column = column + (s32) ((gGlyphDisplayWidth[glyphIndex] + tracking) * scaleX);
         } else if ((glyphIndex != -2) && (glyphIndex == -1)) {
@@ -2085,7 +2178,7 @@ void print_text2(s32 column, s32 row, char* text, s32 tracking, f32 scaleX, f32 
         do {
             glyphIndex = char_to_glyph_index(text);
             if (glyphIndex >= 0) {
-                glyphTexture = (MenuTexture*) segmented_to_virtual_dupe((const void*) gGlyphTextureLUT[glyphIndex]);
+                glyphTexture = (MenuTexture*) segmented_to_virtual_gcc((const void*) gGlyphTextureLUT[glyphIndex]);
                 load_menu_img(glyphTexture);
                 gDisplayListHead =
                     print_letter(gDisplayListHead, glyphTexture, column - (gGlyphDisplayWidth[glyphIndex] / 2), row,
@@ -3455,6 +3548,13 @@ void* segmented_to_virtual_dupe(const void* addr) {
     size_t segment = (uintptr_t) addr >> 24;
     size_t offset = (uintptr_t) addr & 0x00FFFFFF;
 
+#ifdef DEBUG
+    // When passed a ram addr (0x80280000), gSegmentTable[0x80] reads from an empty array.
+    // In GCC, this array is not there, a non-zero value is returned and the game crashes.
+    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr with no changes for gcc
+    if (((uintptr_t)addr & 0xF0000000) == 0x80000000) { osSyncPrintf("segmented_to_virtual_dupe passed illegal DRAM addr: 0x%X\n", addr); return (void*)addr; }
+#endif
+
     return (void*) ((gSegmentTable[segment] + offset) + 0x80000000);
 }
 
@@ -3462,6 +3562,12 @@ void* segmented_to_virtual_dupe_2(const void* addr) {
     size_t segment = (uintptr_t) addr >> 24;
     size_t offset = (uintptr_t) addr & 0x00FFFFFF;
 
+#ifdef DEBUG
+    // When passed a ram addr (0x80280000), gSegmentTable[0x80] reads from an empty array.
+    // In GCC, this array is not there, a non-zero value is returned and the game crashes.
+    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr with no changes for gcc
+    if (((uintptr_t)addr & 0xF0000000) == 0x80000000) { osSyncPrintf("segmented_to_virtual_dupe_2 passed illegal DRAM addr: 0x%X\n", addr); return (void*)addr; }
+#endif
     return (void*) ((gSegmentTable[segment] + offset) + 0x80000000);
 }
 
@@ -3996,7 +4102,7 @@ void func_8009A594(s32 arg0, s32 arg1, MkAnimation* arg2) {
     // All hail the fake match gods who, in their infinite grace, have blessed us
     // with this enigma of a match on the first iteration of permutation
     D_8018DEE0[arg0].frameCountDown = (temp_v0 + arg1)->frame_length;
-    temp_a0 = segmented_to_virtual_dupe(temp_v0[arg1].mk64Texture);
+    temp_a0 = segmented_to_virtual_gcc(temp_v0[arg1].mk64Texture);
     if (D_8018DEE0[arg0].unk14 != 0) {
         func_80099A94(temp_a0, D_8018DEE0[arg0].menuTextureIndex);
         D_8018DEE0[arg0].unk14 = 0;
@@ -4014,7 +4120,7 @@ void func_8009A640(s32 arg0, s32 arg1, s32 arg2, MkAnimation* arg3) {
     D_8018DEE0[arg0].textureSequence = temp_v0;
     D_8018DEE0[arg0].sequenceIndex = arg1;
     D_8018DEE0[arg0].frameCountDown = (temp_v0 + arg1)->frame_length;
-    temp_a0 = segmented_to_virtual_dupe(temp_v0[arg1].mk64Texture);
+    temp_a0 = segmented_to_virtual_gcc(temp_v0[arg1].mk64Texture);
     D_8018DEE0[arg0].unk14 ^= 1;
     func_80099E60(temp_a0, arg2, D_8018DEE0[arg0].unk14);
 }
@@ -4067,7 +4173,7 @@ MenuTexture* func_8009A878(struct_8018DEE0_entry* arg0) {
         }
         var_v0 = (test + arg0->sequenceIndex);
         arg0->frameCountDown = var_v0->frame_length;
-        temp_a0 = segmented_to_virtual_dupe(var_v0->mk64Texture);
+        temp_a0 = segmented_to_virtual_gcc(var_v0->mk64Texture);
         if (arg0->unk14 != 0) {
             func_80099A94(temp_a0, arg0->menuTextureIndex);
             arg0->unk14 = 0;
@@ -4099,7 +4205,7 @@ MenuTexture* func_8009A944(struct_8018DEE0_entry* arg0, s32 arg1) {
         }
         var_v0 = (test + arg0->sequenceIndex);
         arg0->frameCountDown = var_v0->frame_length;
-        temp_a0 = segmented_to_virtual_dupe(var_v0->mk64Texture);
+        temp_a0 = segmented_to_virtual_gcc(var_v0->mk64Texture);
         arg0->unk14 ^= 1;
         func_80099E60(temp_a0, arg1, arg0->unk14);
     }
@@ -5208,7 +5314,7 @@ void func_8009DEF8(u32 arg0, u32 arg1) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0xFFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
@@ -5230,7 +5336,7 @@ void func_8009DF8C(u32 arg0, u32 arg1) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0xFFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
@@ -5287,7 +5393,7 @@ void func_8009E0F0(s32 arg0) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0x000000FF;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
         for (var_v0 = 0; var_v0 < 0x4B0; var_v0++) {
             sTKMK00_LowResBuffer[var_v0] = 0;
         }
@@ -5301,7 +5407,7 @@ void func_8009E17C(u32 arg0) {
         if (gTransitionDuration[4] >= 0x100U) {
             gTransitionDuration[4] = 0x000000FFU;
         }
-        D_8018E7E0 = 0;
+        gCurrentTransitionTime[4] = 0;
     }
 }
 
@@ -5473,7 +5579,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             load_menu_img(D_02001874);
             menuItem->row = 0x69;
             for (i = 0; i < 133; i++) {
-                load_menu_img(segmented_to_virtual_dupe(D_800E7AF8[i]));
+                load_menu_img(segmented_to_virtual_gcc(D_800E7AF8[i]));
             }
             break;
         case MENU_ITEM_TYPE_0D5:
@@ -5499,11 +5605,11 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             func_8009B998();
             break;
         case MENU_ITEM_TYPE_0D6:
-            menuItem->D_8018DEE0_index = animate_character_select_menu(segmented_to_virtual_dupe_2(D_800E7D34[0]));
+            menuItem->D_8018DEE0_index = animate_character_select_menu(segmented_to_virtual_gcc_2(D_800E7D34[0]));
             break;
         case MENU_ITEM_TYPE_0D7:
             for (i = 0; i < 10; i++) {
-                load_menu_img(segmented_to_virtual_dupe(D_800E7D0C[i]));
+                load_menu_img(segmented_to_virtual_gcc(D_800E7D0C[i]));
             }
             break;
         case MENU_ITEM_TYPE_0D8:
@@ -5544,15 +5650,15 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case 0x17:
         case MAIN_MENU_TIME_TRIALS_BEGIN:
         case MAIN_MENU_TIME_TRIALS_DATA:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E8274[type - 0x12]), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E8254[type - 0xA]), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_UI_1P_GAME:
         case MENU_ITEM_UI_2P_GAME:
         case MENU_ITEM_UI_3P_GAME:
         case MENU_ITEM_UI_4P_GAME:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E8234[((type - 0xB) * 2) + 0]),
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E8234[((type - 0xB) * 2) + 0]),
                                     LOAD_MENU_IMG_TKMK00_ONCE);
-            load_menu_img(segmented_to_virtual_dupe(D_800E8234[((type - 0xB) * 2) + 1]));
+            load_menu_img(segmented_to_virtual_gcc(D_800E8234[((type - 0xB) * 2) + 1]));
             break;
         case CHARACTER_SELECT_MENU_PLAYER_SELECT_BANNER:
             load_menu_img_comp_type(D_02004B4C, LOAD_MENU_IMG_TKMK00_ONCE);
@@ -5565,7 +5671,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case CHARACTER_SELECT_MENU_2P_CURSOR:
         case CHARACTER_SELECT_MENU_3P_CURSOR:
         case CHARACTER_SELECT_MENU_4P_CURSOR:
-            load_menu_img(segmented_to_virtual_dupe(gMenuTexturesBorderPlayer[type - CHARACTER_SELECT_MENU_1P_CURSOR]));
+            load_menu_img(segmented_to_virtual_gcc(gMenuTexturesBorderPlayer[type - CHARACTER_SELECT_MENU_1P_CURSOR]));
             break;
         case CHARACTER_SELECT_MENU_MARIO:
         case CHARACTER_SELECT_MENU_LUIGI:
@@ -5576,13 +5682,13 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case CHARACTER_SELECT_MENU_WARIO:
         case CHARACTER_SELECT_MENU_BOWSER:
             menuItem->D_8018DEE0_index =
-                animate_character_select_menu(segmented_to_virtual_dupe_2(D_800E8320[type - 0x2B]));
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E7D54[type - 0x2B]), LOAD_MENU_IMG_TKMK00_ONCE);
+                animate_character_select_menu(segmented_to_virtual_gcc_2(D_800E8320[type - 0x2B]));
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E7D54[type - 0x2B]), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_TYPE_0A0:
         case MENU_ITEM_TYPE_0A1:
             menuItem->D_8018DEE0_index =
-                animate_character_select_menu(segmented_to_virtual_dupe_2(D_800E8320[type - 0xA0]));
+                animate_character_select_menu(segmented_to_virtual_gcc_2(D_800E8320[type - 0xA0]));
             break;
         case COURSE_SELECT_OK:
             menuItem->param1 = 0x00000020;
@@ -5597,7 +5703,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case MENU_ITEM_TYPE_05A:
         case MENU_ITEM_TYPE_05B:
         case COURSE_SELECT_BATTLE_NAMES:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(gMenuTexturesTrackSelection[type - 0x52]),
+            load_menu_img_comp_type(segmented_to_virtual_gcc(gMenuTexturesTrackSelection[type - 0x52]),
                                     LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_TYPE_05F:
@@ -5605,7 +5711,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case MENU_ITEM_TYPE_061:
         case MENU_ITEM_TYPE_062:
             menuItem->D_8018DEE0_index = animate_character_select_menu(
-                segmented_to_virtual_dupe_2(D_800E7E34[gCupCourseOrder[0][menuItem->type - 0x5F]]));
+                segmented_to_virtual_gcc_2(D_800E7E34[gCupCourseOrder[0][menuItem->type - 0x5F]]));
             break;
         case MENU_ITEM_TYPE_05E:
             menuItem->param2 = random_int(4) + 2;
@@ -5619,17 +5725,17 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             menuItem->param1 = (s32) gCupSelection;
             menuItem->param2 = func_800B54C0(gCupSelection, gCCSelection);
             menuItem->D_8018DEE0_index = animate_character_select_menu(
-                segmented_to_virtual_dupe_2(D_800E7E20[((gCCSelection / 2) * 4) - menuItem->param2]));
+                segmented_to_virtual_gcc_2(D_800E7E14[((gCCSelection / 2) * 4) - menuItem->param2 + 3]));
             menuItem->column = D_800E7268[0].column;
             menuItem->row = D_800E7268[0].row;
             break;
         case MENU_ITEM_TYPE_068:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E8294[gCCSelection]), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E8294[gCCSelection]), LOAD_MENU_IMG_TKMK00_ONCE);
             menuItem->column = 0x37;
             menuItem->row = 0xC3;
             break;
         case MENU_ITEM_TYPE_069:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
             if (controller_pak_1_status() == 0) {
                 func_800B6708();
             } else {
@@ -5641,10 +5747,10 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case MENU_ITEM_TYPE_079:
         case MENU_ITEM_TYPE_07A:
         case MENU_ITEM_TYPE_07B:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E82F4[type - 0x78]), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E82F4[type - 0x78]), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_TYPE_08C:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(seg2_data_texture), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(seg2_data_texture), LOAD_MENU_IMG_TKMK00_ONCE);
             if (controller_pak_1_status() == 0) {
                 func_800B6708();
             } else {
@@ -5653,7 +5759,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             }
             break;
         case MENU_ITEM_TYPE_08D:
-            load_menu_img(segmented_to_virtual_dupe(D_02001FA4));
+            load_menu_img(segmented_to_virtual_gcc(D_02001FA4));
             break;
         case MENU_ITEM_TYPE_07C:
         case MENU_ITEM_TYPE_07D:
@@ -5672,14 +5778,14 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
         case MENU_ITEM_TYPE_08A:
         case MENU_ITEM_TYPE_08B:
             load_menu_img_comp_type(
-                segmented_to_virtual_dupe(D_800E7D74[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
+                segmented_to_virtual_gcc(D_800E7D74[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
                                                                     [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
                 LOAD_MENU_IMG_MIO0_ONCE);
             load_menu_img_comp_type(
-                segmented_to_virtual_dupe(D_800E7DC4[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
+                segmented_to_virtual_gcc(D_800E7DC4[gCupCourseOrder[(menuItem->type - MENU_ITEM_TYPE_07C) / 4]
                                                                     [(menuItem->type - MENU_ITEM_TYPE_07C) % 4]]),
                 LOAD_MENU_IMG_TKMK00_ONCE);
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_TYPE_0B1:
         case MENU_ITEM_TYPE_0B2:
@@ -5710,9 +5816,9 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             } else {
                 var_a0 = D_800E8320[temp_a1];
             }
-            menuItem->D_8018DEE0_index = func_8009A478(segmented_to_virtual_dupe_2(var_a0), temp_a3);
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E7D54[temp_a1]), LOAD_MENU_IMG_TKMK00_ONCE);
-            load_menu_img(segmented_to_virtual_dupe(gMenuTexturesBorderPlayer[type - MENU_ITEM_TYPE_0B1]));
+            menuItem->D_8018DEE0_index = func_8009A478(segmented_to_virtual_gcc_2(var_a0), temp_a3);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E7D54[temp_a1]), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img(segmented_to_virtual_gcc(gMenuTexturesBorderPlayer[type - MENU_ITEM_TYPE_0B1]));
             break;
         }
         case MENU_ITEM_TYPE_0BB:
@@ -5728,10 +5834,10 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             }
             break;
         case MENU_ITEM_DATA_COURSE_IMAGE:
-            menuItem->D_8018DEE0_index = animate_character_select_menu(segmented_to_virtual_dupe_2(
+            menuItem->D_8018DEE0_index = animate_character_select_menu(segmented_to_virtual_gcc_2(
                 D_800E7E34[gCupCourseOrder[gTimeTrialDataCourseIndex / 4][gTimeTrialDataCourseIndex % 4]]));
             menuItem->param1 = gTimeTrialDataCourseIndex;
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_02004A0C), LOAD_MENU_IMG_TKMK00_ONCE);
             func_8006EF60();
             if (controller_pak_1_status() == 0) {
                 func_800B6708();
@@ -5744,7 +5850,7 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             menuItem->state = (s32) gSoundMode;
             break;
         case MENU_ITEM_TYPE_0F1:
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_02004638), LOAD_MENU_IMG_TKMK00_ONCE);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_02004638), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         case MENU_ITEM_TYPE_0BE:
             D_8018ED90 = 0;
@@ -5762,8 +5868,8 @@ void add_menu_item(s32 type, s32 column, s32 row, s8 priority) {
             } else {
                 var_a0 = D_800E8320[temp_a1];
             }
-            menuItem->D_8018DEE0_index = func_8009A478(segmented_to_virtual_dupe_2(var_a0), 0);
-            load_menu_img_comp_type(segmented_to_virtual_dupe(D_800E7D54[temp_a1]), LOAD_MENU_IMG_TKMK00_ONCE);
+            menuItem->D_8018DEE0_index = func_8009A478(segmented_to_virtual_gcc_2(var_a0), 0);
+            load_menu_img_comp_type(segmented_to_virtual_gcc(D_800E7D54[temp_a1]), LOAD_MENU_IMG_TKMK00_ONCE);
             break;
         }
         case MENU_ITEM_TYPE_190:
@@ -6020,7 +6126,7 @@ void render_menus(MenuItem* arg0) {
                         }
 
                         var_v1 = MAIN_MENU_50CC;
-                        texture = segmented_to_virtual_dupe(D_800E8294[arg0->type - MAIN_MENU_50CC]);
+                        texture = segmented_to_virtual_gcc(D_800E8294[arg0->type - MAIN_MENU_50CC]);
                         break;
                     case MENU_ITEM_TYPE_016: /* switch 5 */
                     case MENU_ITEM_TYPE_017: /* switch 5 */
@@ -6029,7 +6135,7 @@ void render_menus(MenuItem* arg0) {
                             break;
                         } else {
                             var_v1 = MENU_ITEM_TYPE_016;
-                            texture = segmented_to_virtual_dupe(D_800E82A4[arg0->type - MENU_ITEM_TYPE_016]);
+                            texture = segmented_to_virtual_gcc(D_800E82A4[arg0->type - MENU_ITEM_TYPE_016]);
                         }
                         break;
                     case MAIN_MENU_TIME_TRIALS_BEGIN: /* switch 5 */
@@ -6039,7 +6145,7 @@ void render_menus(MenuItem* arg0) {
                             break;
                         } else {
                             var_v1 = MAIN_MENU_TIME_TRIALS_BEGIN;
-                            texture = segmented_to_virtual_dupe(D_800E82AC[arg0->type - MAIN_MENU_TIME_TRIALS_BEGIN]);
+                            texture = segmented_to_virtual_gcc(D_800E82AC[arg0->type - MAIN_MENU_TIME_TRIALS_BEGIN]);
                         }
                         break;
                     default:
@@ -6102,7 +6208,7 @@ void render_menus(MenuItem* arg0) {
             case CHARACTER_SELECT_MENU_DK:     /* switch 6 */
             case CHARACTER_SELECT_MENU_WARIO:  /* switch 6 */
             case CHARACTER_SELECT_MENU_BOWSER: /* switch 6 */
-                func_800A12BC(arg0, segmented_to_virtual_dupe(D_800E7D54[arg0->type - 0x2B]));
+                func_800A12BC(arg0, segmented_to_virtual_gcc(D_800E7D54[arg0->type - 0x2B]));
                 /* fallthrough */
             case MENU_ITEM_TYPE_0A0: /* switch 6 */
             case MENU_ITEM_TYPE_0A1: /* switch 6 */
@@ -6116,14 +6222,14 @@ void render_menus(MenuItem* arg0) {
                 func_800A8A98(arg0);
                 gDisplayListHead = render_menu_textures(
                     gDisplayListHead,
-                    segmented_to_virtual_dupe(gMenuTexturesTrackSelection[arg0->type - COURSE_SELECT_MAP_SELECT]),
+                    segmented_to_virtual_gcc(gMenuTexturesTrackSelection[arg0->type - COURSE_SELECT_MAP_SELECT]),
                     arg0->column, arg0->row);
                 func_800A8CA4(arg0);
                 break;
             case COURSE_SELECT_MAP_SELECT: /* switch 6 */
                 gDisplayListHead = render_menu_textures(
                     gDisplayListHead,
-                    segmented_to_virtual_dupe(gMenuTexturesTrackSelection[arg0->type - COURSE_SELECT_MAP_SELECT]),
+                    segmented_to_virtual_gcc(gMenuTexturesTrackSelection[arg0->type - COURSE_SELECT_MAP_SELECT]),
                     arg0->column, arg0->row);
                 break;
             case MENU_ITEM_TYPE_05F: /* switch 6 */
@@ -6170,7 +6276,7 @@ void render_menus(MenuItem* arg0) {
                 gDisplayListHead = draw_box_fill(gDisplayListHead, arg0->column, arg0->row, arg0->column + 0x3F,
                                                  arg0->row + 0x11, 1, 1, 1, 0x000000FF);
                 gDisplayListHead = render_menu_textures(
-                    gDisplayListHead, segmented_to_virtual_dupe(D_800E8294[gCCSelection]), arg0->column, arg0->row);
+                    gDisplayListHead, segmented_to_virtual_gcc(D_800E8294[gCCSelection]), arg0->column, arg0->row);
                 break;
             case MENU_ITEM_TYPE_069: /* switch 6 */
                 func_800A8F48(arg0);
@@ -6261,7 +6367,7 @@ void render_menus(MenuItem* arg0) {
                     var_v1 = arg0->type - MENU_ITEM_TYPE_0B1;
                     one = D_800EFD64[gCharacterSelections[var_v1]];
                     gDisplayListHead = render_menu_textures(
-                        gDisplayListHead, segmented_to_virtual_dupe(D_800E7D54[one]), arg0->column, arg0->row);
+                        gDisplayListHead, segmented_to_virtual_gcc(D_800E7D54[one]), arg0->column, arg0->row);
                     func_8009A7EC(arg0->D_8018DEE0_index, arg0->column, arg0->row, var_v1, arg0->param1);
                     render_cursor_player(arg0, var_v1, 0x000000FF);
                 }
@@ -6324,7 +6430,7 @@ void render_menus(MenuItem* arg0) {
                 if (arg0->state != 0) {
                     var_a1 = D_800EFD64[D_802874D8.unk1E];
                     gDisplayListHead = render_menu_textures(
-                        gDisplayListHead, segmented_to_virtual_dupe(D_800E7D54[var_a1]), arg0->column, arg0->row);
+                        gDisplayListHead, segmented_to_virtual_gcc(D_800E7D54[var_a1]), arg0->column, arg0->row);
                     func_8009A7EC(arg0->D_8018DEE0_index, arg0->column, arg0->row, 0, arg0->param1);
                 }
                 break;
@@ -6405,7 +6511,7 @@ void func_800A08D8(u8 arg0, s32 column, s32 row) {
                 arg0 = 0x2B;
             }
             gDisplayListHead =
-                render_menu_textures(gDisplayListHead, segmented_to_virtual_dupe(D_800E7AF8[arg0]), column, row);
+                render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(D_800E7AF8[arg0]), column, row);
         }
     }
 }
@@ -6507,7 +6613,7 @@ void func_800A0DFC(void) {
         temp_t6 = var_s0 % 10;
         var_s0 /= 10;
         gDisplayListHead =
-            render_menu_textures(gDisplayListHead, segmented_to_virtual_dupe(D_800E7D0C[temp_t6]), var_s1, 0x000000B8);
+            render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(D_800E7D0C[temp_t6]), var_s1, 0x000000B8);
         var_s1 -= 9;
     } while (var_s0 != 0);
 }
@@ -6544,15 +6650,15 @@ void func_800A0FA4(MenuItem* arg0, s32 arg1) {
         case 2:
         case 3:
             gDisplayListHead = render_menu_textures(
-                gDisplayListHead, segmented_to_virtual_dupe(D_800E8234[(arg1 * 2) + 0]), arg0->column, arg0->row);
+                gDisplayListHead, segmented_to_virtual_gcc(D_800E8234[(arg1 * 2) + 0]), arg0->column, arg0->row);
             gDisplayListHead = render_menu_textures(
-                gDisplayListHead, segmented_to_virtual_dupe(D_800E8234[(arg1 * 2) + 1]), arg0->column, arg0->row);
+                gDisplayListHead, segmented_to_virtual_gcc(D_800E8234[(arg1 * 2) + 1]), arg0->column, arg0->row);
             break;
         case 1:
         case 4:
-            gDisplayListHead = func_8009BC9C(gDisplayListHead, segmented_to_virtual_dupe(D_800E8234[(arg1 * 2) + 0]),
+            gDisplayListHead = func_8009BC9C(gDisplayListHead, segmented_to_virtual_gcc(D_800E8234[(arg1 * 2) + 0]),
                                              arg0->column, arg0->row, 2, arg0->param1);
-            gDisplayListHead = func_8009BC9C(gDisplayListHead, segmented_to_virtual_dupe(D_800E8234[(arg1 * 2) + 1]),
+            gDisplayListHead = func_8009BC9C(gDisplayListHead, segmented_to_virtual_gcc(D_800E8234[(arg1 * 2) + 1]),
                                              arg0->column, arg0->row, 2, arg0->param1);
             break;
     }
@@ -6588,7 +6694,7 @@ void render_cursor_player(MenuItem* arg0, s32 arg1, s32 arg2) {
     gDPSetPrimColor(gDisplayListHead++, 0, 0, temp_v1->red, temp_v1->green, temp_v1->blue, temp_v1->alpha);
     gDPSetEnvColor(gDisplayListHead++, arg2, arg2, arg2, 0x00);
     gDisplayListHead = render_menu_textures(
-        gDisplayListHead, segmented_to_virtual_dupe(gMenuTexturesBorderPlayer[arg1]), arg0->column, arg0->row);
+        gDisplayListHead, segmented_to_virtual_gcc(gMenuTexturesBorderPlayer[arg1]), arg0->column, arg0->row);
 }
 
 void func_800A12BC(MenuItem* arg0, MenuTexture* arg1) {
@@ -6631,13 +6737,13 @@ void func_800A143C(MenuItem* arg0, s32 arg1) {
         case 2:
         case 3:
             gDisplayListHead =
-                render_menu_textures(gDisplayListHead, segmented_to_virtual_dupe(gMenuTexturesTrackSelection[arg1 + 1]),
+                render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(gMenuTexturesTrackSelection[arg1 + 1]),
                                      arg0->column, arg0->row);
             break;
         case 1:
         case 4:
             gDisplayListHead =
-                func_8009BC9C(gDisplayListHead, segmented_to_virtual_dupe(gMenuTexturesTrackSelection[arg1 + 1]),
+                func_8009BC9C(gDisplayListHead, segmented_to_virtual_gcc(gMenuTexturesTrackSelection[arg1 + 1]),
                               arg0->column, arg0->row, 2, arg0->param1);
             break;
     }
@@ -6677,17 +6783,17 @@ void func_800A1500(MenuItem* arg0) {
 void func_800A15EC(MenuItem* arg0) {
     s16 courseId = gCupCourseOrder[(arg0->type - 0x7C) / 4][(arg0->type - 0x7C) % 4];
     gDisplayListHead =
-        func_8009C204(gDisplayListHead, segmented_to_virtual_dupe(D_800E7D74[courseId]), arg0->column, arg0->row, 2);
+        func_8009C204(gDisplayListHead, segmented_to_virtual_gcc(D_800E7D74[courseId]), arg0->column, arg0->row, 2);
     gDisplayListHead = draw_box(gDisplayListHead, arg0->column, arg0->row + 0x27, arg0->column + 0x40, arg0->row + 0x30,
                                 0, 0, 0, 0xFF);
-    gDisplayListHead = func_8009C204(gDisplayListHead, segmented_to_virtual_dupe(D_800E7DC4[courseId]), arg0->column,
+    gDisplayListHead = func_8009C204(gDisplayListHead, segmented_to_virtual_gcc(D_800E7DC4[courseId]), arg0->column,
                                      arg0->row + 0x27, 3);
     if (func_800B639C(arg0->type - 0x7C) >= 0) {
         // The "^ 0" is required to force the use of v1 instead of a 4th s* register
         gDisplayListHead = draw_flash_select_case_slow(gDisplayListHead, arg0->column + 0x20, arg0->row ^ 0,
                                                        arg0->column + 0x3F, arg0->row + 9);
         gDisplayListHead =
-            func_8009C204(gDisplayListHead, segmented_to_virtual_dupe(&D_02004A0C), arg0->column + 0x20, arg0->row, 2);
+            func_8009C204(gDisplayListHead, segmented_to_virtual_gcc(&D_02004A0C), arg0->column + 0x20, arg0->row, 2);
     }
 }
 
@@ -6709,7 +6815,7 @@ void func_800A1780(MenuItem* arg0) {
     alpha = ((temp_v1->alpha * temp_a2) + (temp_a1->alpha * arg0->param1)) / 256;
     gDPSetPrimColor(gDisplayListHead++, 0, 0, red, green, blue, alpha);
     gDisplayListHead =
-        render_menu_textures(gDisplayListHead, segmented_to_virtual_dupe(D_02001FA4), arg0->column, arg0->row);
+        render_menu_textures(gDisplayListHead, segmented_to_virtual_gcc(D_02001FA4), arg0->column, arg0->row);
 }
 
 void render_menu_item_data_course_image(MenuItem* arg0) {
@@ -9161,7 +9267,7 @@ void func_800A8F48(UNUSED MenuItem* arg0) {
                     temp_s2 = temp_v1 + 0x20;
                     gDisplayListHead =
                         func_80098FC8(gDisplayListHead, temp_s2, (s32) temp_s0, temp_v1 + 0x3F, temp_s0 + 9);
-                    gDisplayListHead = func_8009C204(gDisplayListHead, segmented_to_virtual_dupe(D_02004A0C), temp_s2,
+                    gDisplayListHead = func_8009C204(gDisplayListHead, segmented_to_virtual_gcc(D_02004A0C), temp_s2,
                                                      (s32) temp_s0, 2);
                 }
             }
@@ -9388,7 +9494,7 @@ void func_800A9710(MenuItem* arg0) {
     }
     if (phi_v0 != arg0->state) {
         arg0->state = phi_v0;
-        func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E7D34[phi_v0]));
+        func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E7D34[phi_v0]));
     }
 }
 
@@ -9851,13 +9957,13 @@ void func_800AA5C8(MenuItem* arg0, s8 arg1) {
         case 0:
             if (func_800AAFCC((s32) arg1) >= 0) {
                 arg0->subState = 2;
-                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E8340[temp_v1]));
+                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E8340[temp_v1]));
             }
             break;
         case 2:
             if (func_800AAFCC((s32) arg1) < 0) {
                 arg0->subState = 0;
-                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E8320[temp_v1]));
+                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E8320[temp_v1]));
             }
             break;
     }
@@ -9882,47 +9988,47 @@ void func_800AA69C(MenuItem* arg0) {
             if ((gCharacterGridIsSelected[temp_v0] != 0) && (var_a0 != 0)) {
                 arg0->subState = 1;
                 func_8009A594(arg0->D_8018DEE0_index, 0,
-                              segmented_to_virtual_dupe_2(gCharacterCelebrateAnimation[temp_a0]));
+                              segmented_to_virtual_gcc_2(gCharacterCelebrateAnimation[temp_a0]));
             } else {
                 temp_v0 = random_int(0x00C8U);
                 if (temp_v0 >= 0xC6) {
                     arg0->subState = 4;
                     func_8009A594(arg0->D_8018DEE0_index, 0,
-                                  segmented_to_virtual_dupe_2(gCharacterSingleBlinkAnimation[temp_a0]));
+                                  segmented_to_virtual_gcc_2(gCharacterSingleBlinkAnimation[temp_a0]));
                 } else if (temp_v0 >= 0xC5) {
                     arg0->subState = 5;
                     func_8009A594(arg0->D_8018DEE0_index, 0,
-                                  segmented_to_virtual_dupe_2(gCharacterDoubleBlinkAnimation[temp_a0]));
+                                  segmented_to_virtual_gcc_2(gCharacterDoubleBlinkAnimation[temp_a0]));
                 }
             }
             break;
         case 1:
             if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= D_800E8440[temp_a0]) {
                 arg0->subState = 2;
-                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E83A0[temp_a0]));
+                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E83A0[temp_a0]));
             } else if ((gCharacterGridIsSelected[temp_v0] == 0) && (var_a0 != 0)) {
                 arg0->subState = 3;
                 func_8009A594(arg0->D_8018DEE0_index,
                               D_800E8460[temp_a0] - D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex,
-                              segmented_to_virtual_dupe_2(gCharacterDeselectAnimation[temp_a0]));
+                              segmented_to_virtual_gcc_2(gCharacterDeselectAnimation[temp_a0]));
             }
             break;
         case 2:
             if ((gCharacterGridIsSelected[temp_v0] == 0) && (var_a0 != 0)) {
                 arg0->subState = 3;
                 func_8009A594(arg0->D_8018DEE0_index, 0,
-                              segmented_to_virtual_dupe_2(gCharacterDeselectAnimation[temp_a0]));
+                              segmented_to_virtual_gcc_2(gCharacterDeselectAnimation[temp_a0]));
             }
             break;
         case 3:
             if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= D_800E8460[temp_a0]) {
                 arg0->subState = 0;
-                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E8360[temp_a0]));
+                func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E8360[temp_a0]));
             } else if ((gCharacterGridIsSelected[temp_v0] != 0) && (var_a0 != 0)) {
                 arg0->subState = 1;
                 func_8009A594(arg0->D_8018DEE0_index,
                               D_800E8460[temp_a0] - D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex,
-                              segmented_to_virtual_dupe_2(gCharacterCelebrateAnimation[temp_a0]));
+                              segmented_to_virtual_gcc_2(gCharacterCelebrateAnimation[temp_a0]));
             }
             break;
         case 4:
@@ -9930,7 +10036,7 @@ void func_800AA69C(MenuItem* arg0) {
             if ((gCharacterGridIsSelected[temp_v0] != 0) && (var_a0 != 0)) {
                 arg0->subState = 1;
                 func_8009A594(arg0->D_8018DEE0_index, 0,
-                              segmented_to_virtual_dupe_2(gCharacterCelebrateAnimation[temp_a0]));
+                              segmented_to_virtual_gcc_2(gCharacterCelebrateAnimation[temp_a0]));
             } else {
                 if (arg0->subState == 4) {
                     var_v0 = D_800E8480[temp_a0];
@@ -9939,7 +10045,7 @@ void func_800AA69C(MenuItem* arg0) {
                 }
                 if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= var_v0) {
                     arg0->subState = 0;
-                    func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E8360[temp_a0]));
+                    func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E8360[temp_a0]));
                 }
             }
             break;
@@ -10032,7 +10138,7 @@ void func_800AAC18(MenuItem* arg0) {
                     arg0->row = (s32) var_t0->row;
                     arg0->state = 2;
                     arg0->subState = 2;
-                    func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_dupe_2(D_800E8340[temp_a1]));
+                    func_8009A594(arg0->D_8018DEE0_index, 0, segmented_to_virtual_gcc_2(D_800E8340[temp_a1]));
                 }
                 break;
             }
@@ -10310,7 +10416,7 @@ void func_800AB290(MenuItem* arg0) {
     if (arg0->param1 != gCupSelection) {
         arg0->param1 = gCupSelection;
         func_8009A594(arg0->D_8018DEE0_index, 0,
-                      segmented_to_virtual_dupe_2(D_800E7E34[gCupCourseOrder[gCupSelection][arg0->type - 0x5F]]));
+                      segmented_to_virtual_gcc_2(D_800E7E34[gCupCourseOrder[gCupSelection][arg0->type - 0x5F]]));
     }
 }
 
@@ -10461,7 +10567,7 @@ void func_800AB9B0(MenuItem* arg0) {
         arg0->param1 = gCupSelection;
         arg0->param2 = func_800B54C0((s32) gCupSelection, gCCSelection);
         func_8009A594(arg0->D_8018DEE0_index, 0,
-                      segmented_to_virtual_dupe_2(D_800E7E20[((gCCSelection / 2) * 4) - arg0->param2]));
+                      segmented_to_virtual_gcc_2(D_800E7E14[((gCCSelection / 2) * 4) - arg0->param2 + 3]));
         arg0->column = (s32) D_800E7268->column;
         arg0->row = D_800E7268->row;
     }
@@ -11059,7 +11165,7 @@ void func_800ACF40(MenuItem* arg0) {
                 if (arg0->param2 >= 0x1F) {
                     if (find_menu_items_dupe(0x000000B0)->state >= 2) {
                         func_8009A640(arg0->D_8018DEE0_index, 0, somePlayerIndex,
-                                      segmented_to_virtual_dupe_2(gCharacterCelebrateAnimation[temp_a1]));
+                                      segmented_to_virtual_gcc_2(gCharacterCelebrateAnimation[temp_a1]));
                         arg0->state = 3;
                         func_800CA24C(somePlayerIndex);
                         func_800C90F4(somePlayerIndex, (gCharacterSelections[somePlayerIndex] * 0x10) + 0x29008007);
@@ -11069,7 +11175,7 @@ void func_800ACF40(MenuItem* arg0) {
             break;
         case 3:
             if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= D_800E8440[temp_a1]) {
-                func_8009A640(arg0->D_8018DEE0_index, 0, somePlayerIndex, segmented_to_virtual_dupe_2(D_800E83A0[temp_a1]));
+                func_8009A640(arg0->D_8018DEE0_index, 0, somePlayerIndex, segmented_to_virtual_gcc_2(D_800E83A0[temp_a1]));
                 arg0->state = 4;
             }
             break;
@@ -11868,7 +11974,7 @@ void func_800AEDBC(MenuItem* arg0) {
     if (arg0->param1 != gTimeTrialDataCourseIndex) {
         arg0->param1 = (s32) gTimeTrialDataCourseIndex;
         func_8009A594(arg0->D_8018DEE0_index, 0,
-                      segmented_to_virtual_dupe_2(
+                      segmented_to_virtual_gcc_2(
                           D_800E7E34[gCupCourseOrder[gTimeTrialDataCourseIndex / 4][gTimeTrialDataCourseIndex % 4]]));
         if (controller_pak_1_status() == PFS_NO_ERROR) {
             func_800B6708();
@@ -12041,7 +12147,7 @@ void func_800AF270(MenuItem* arg0) {
                 } else {
                     arg0->state = 3;
                     func_8009A640(arg0->D_8018DEE0_index, 0, sp30,
-                                  segmented_to_virtual_dupe_2(gCharacterCelebrateAnimation[temp_v0]));
+                                  segmented_to_virtual_gcc_2(gCharacterCelebrateAnimation[temp_v0]));
                     func_800CA0B8();
                     func_800C90F4(0U, (sp30 * 0x10) + SOUND_ARG_LOAD(0x29, 0x00, 0x80, 0x07));
                     func_800CA0A0();
@@ -12050,7 +12156,7 @@ void func_800AF270(MenuItem* arg0) {
             break;
         case 3:
             if (D_8018DEE0[arg0->D_8018DEE0_index].sequenceIndex >= D_800E8440[temp_v0]) {
-                func_8009A640(arg0->D_8018DEE0_index, 0, sp30, segmented_to_virtual_dupe_2(D_800E83A0[temp_v0]));
+                func_8009A640(arg0->D_8018DEE0_index, 0, sp30, segmented_to_virtual_gcc_2(D_800E83A0[temp_v0]));
                 arg0->state = 4;
             }
             break;

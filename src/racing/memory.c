@@ -110,6 +110,13 @@ void* segmented_to_virtual(const void* addr) {
     size_t segment = (uintptr_t) addr >> 24;
     size_t offset = (uintptr_t) addr & 0x00FFFFFF;
 
+#ifdef DEBUG
+    // When passed a ram addr (0x80280000), gSegmentTable[0x80] reads from an empty array.
+    // In GCC, this array is not there, a non-zero value is returned and the game crashes.
+    // Thus we must trace back and replace with segmented_to_virtual with segmented_to_virtual_gcc to return the addr with no changes for gcc
+    if (((uintptr_t)addr & 0xF0000000) == 0x80000000) { osSyncPrintf("segmented_to_virtual passed illegal DRAM addr: 0x%X\n", addr); return addr; }
+#endif
+
     return (void*) ((gSegmentTable[segment] + offset) | 0x80000000);
 }
 

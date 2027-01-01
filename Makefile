@@ -427,7 +427,7 @@ ifeq ($(GCC),1)
   $(BUILD_DIR)/src/main.o:                          OPT_FLAGS := -g
   $(BUILD_DIR)/src/racing/skybox_and_splitscreen.o: OPT_FLAGS := -g
   $(BUILD_DIR)/src/racing/render_courses.o:         OPT_FLAGS := -g
-  $(SAFE_C_FILES): OPT_FLAGS := -O3
+  $(SAFE_C_FILES): OPT_FLAGS := -Os
   $(SAFE_C_FILES): CC        := $(CROSS)gcc
   $(SAFE_C_FILES): MIPSISET  := -mips3
   $(SAFE_C_FILES): CFLAGS    := -G 0 $(OPT_FLAGS) $(TARGET_CFLAGS) $(MIPSISET) $(DEF_INC_CFLAGS) -mno-shared -march=vr4300 -mfix4300 -mabi=32 -mhard-float \
@@ -655,6 +655,13 @@ $(BUILD_DIR)/%.o: %.s $(MIO0_FILES) $(RAW_TEXTURE_FILES)
 	$(V)$(AS) $(ASFLAGS) -o $@ $<
 
 $(EUC_JP_FILES:%.c=$(BUILD_DIR)/%.jp.o): CC := $(PYTHON) $(TOOLS_DIR)/asm_processor/build.py $(CC) -- $(AS) $(ASFLAGS) --
+
+# These files are forced to IDO compiler without this
+ifeq ($(GCC),1)
+$(BUILD_DIR)/src/menu_items.jp.o: CC := $(CROSS)gcc
+$(BUILD_DIR)/src/ending/credits.jp.o: CC := $(CROSS)gcc
+$(BUILD_DIR)/src/cpu_vehicles_camera_path.jp.o: CC := $(CROSS)gcc
+endif
 
 $(GLOBAL_ASM_O_FILES): CC := $(PYTHON) $(TOOLS_DIR)/asm_processor/build.py $(CC) -- $(AS) $(ASFLAGS) --
 

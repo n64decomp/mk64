@@ -13,6 +13,8 @@ It supports and builds the following versions:
 
 ## Progress
 
+* GCC bug fixes `make -j GCC=1 DEBUG=1` see `Current State` section for more details.  
+
 [![Linux Compile](https://github.com/n64decomp/mk64/actions/workflows/linux-compile.yml/badge.svg)](https://github.com/n64decomp/mk64/actions/workflows/linux-compile.yml)
 
 ![Build Status](https://n64decomp.github.io/mk64/total_progress.svg)
@@ -37,6 +39,9 @@ Build instructions located in the [API docs](https://n64decomp.github.io/mk64/co
 See also, the comprehensive API and documentation which includes an overview of the code-base while also discussing significant concepts, features, and modding.
 
 ## Current State
+
+Many GCC bugs fixed. Compile with `make -j GCC=1` add `DEBUG=1` if you want.
+Course data files do not support GCC, so avoid `make -j COMPILER=gcc` for now.  
 
 The code-base may change significanty overtime as naming and documentation continues.
 Adjustments to the game require compiling with AVOID_UB=1 to enable shiftability. Use DEBUG=1 to enable the games debug mode.

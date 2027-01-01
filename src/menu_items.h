@@ -1,9 +1,19 @@
-#ifndef CODE_80091750_H
-#define CODE_80091750_H
+#ifndef CODE_MENU_ITEMS_H
+#define CODE_MENU_ITEMS_H
 
 #include <common_structs.h>
 #include "textures.h"
 #include "main.h"
+
+// This prevents passing RAM addresses into this function on GCC
+// Which results in unaligned addr crashes
+#ifdef AVOID_UB
+#define segmented_to_virtual_gcc(addr) ((void*)(addr))
+#define segmented_to_virtual_gcc_2(addr) ((void*)(addr))
+#else
+#define segmented_to_virtual_gcc(addr) segmented_to_virtual_dupe(addr)
+#define segmented_to_virtual_gcc_2(addr) segmented_to_virtual_dupe_2(addr)
+#endif
 
 extern u32 _course_mario_raceway_dl_mio0SegmentRomStart[];
 
@@ -679,7 +689,6 @@ extern s32 gCycleFlashMenu;
 extern s8 gTransitionType[];
 extern u32 gTransitionDuration[];
 extern u32 gCurrentTransitionTime[];
-extern s32 D_8018E7E0;
 extern struct UnkStruct_8018E7E8 D_8018E7E8[D_8018E7E8_SIZE];
 extern struct UnkStruct_8018E7E8 D_8018E810[D_8018E810_SIZE];
 extern s8 gTextColor;
@@ -796,19 +805,10 @@ extern MenuTexture* D_800E7D54[];
 extern MenuTexture* D_800E7D74[];
 extern MenuTexture* D_800E7DC4[];
 extern MkAnimation* D_800E7E14[];
-extern MkAnimation* D_800E7E20[];
 extern MkAnimation* D_800E7E34[];
 extern MenuTexture* gGlyphTextureLUT[];
-extern MenuTexture* D_800E7FF0[];
-extern MenuTexture* D_800E80A0[];
-extern MenuTexture* D_800E8114[];
-extern MenuTexture* D_800E8174[];
-extern MenuTexture* D_800E817C[];
-extern MenuTexture* D_800E81E4[];
-extern MenuTexture* D_800E822C[];
 extern MenuTexture* D_800E8234[];
 extern MenuTexture* D_800E8254[];
-extern MenuTexture* D_800E8274[];
 extern MenuTexture* D_800E8294[];
 extern MenuTexture* gMenuTexturesBorderPlayer[];
 extern MenuTexture* gMenuTexturesTrackSelection[];
@@ -850,4 +850,4 @@ extern f32 D_8018EDA4;
 extern f32 D_8018EDA8;
 extern f32 D_8018EDAC;
 
-#endif
+#endif // CODE_MENU_ITEMS_H
