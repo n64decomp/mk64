@@ -38,8 +38,8 @@ void mtxf_rotate_y(Mat4, s16);
 void mtxf_s16_rotate_z(Mat4, s16);
 void func_802B5B14(Vec3f b, Vec3s rotate); // Unused
 void vec_unit_z_rotX_rotY(s16 rotY, s16 rotX, Vec3f arg2);
-void func_802B5CAC(s16, s16, Vec3f);       // Unused
-void func_802B5D30(s16, s16, s32);         // Unused
+void func_802B5CAC(s16, s16, Vec3f); // Unused
+void func_802B5D30(s16, s16, s32);   // Unused
 void set_course_lighting(Lights1*, s16, s16, s32);
 void mtxf_scale(Mat4, f32);
 void mtxf_rotate_zxy_translate(Mat4, Vec3f, Vec3s);

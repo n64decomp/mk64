@@ -154,7 +154,6 @@ struct Actor gDummyActor;
 struct Actor gActorList[ACTOR_LIST_SIZE];
 #endif
 
-
 //! @warning todo: Is this apart of the actor array?
 UNUSED u8 D_80162578[sizeof(struct Actor)];
 
