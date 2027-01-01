@@ -2093,9 +2093,11 @@ _DW({                                       \
 
 #define gsDma0p(c, s, l)    \
 {                           \
+    { \
    (_SHIFTL((c), 24,  8) |  \
     _SHIFTL((l),  0, 24)),  \
     (unsigned int)(s)       \
+} \
 }
 
 #define gDma1p(pkt, c, s, l, p)             \
@@ -2131,11 +2133,13 @@ _DW({                                                   \
 
 #define gsDma2p(c, adrs, len, idx, ofs) \
 {                                       \
+    { \
    (_SHIFTL((c),             24, 8) |   \
     _SHIFTL(((len) - 1) / 8, 19, 5) |   \
     _SHIFTL((ofs) / 8,        8, 8) |   \
     _SHIFTL((idx),            0, 8)),   \
     (unsigned int)(adrs)                \
+} \
 }
 
 #define gSPNoOp(pkt)    g1Word(pkt, G_SPNOOP, 0)
@@ -2657,9 +2661,11 @@ _DW({                                                               \
  */
 #define gsSP1Quadrangle(v0, v1, v2, v3, flag)       \
 {                                                   \
+    {\
    (_SHIFTL(G_QUAD, 24, 8) |                        \
     __gsSP1Quadrangle_w1f(v0, v1, v2, v3, flag)),   \
     __gsSP1Quadrangle_w2f(v0, v1, v2, v3, flag)     \
+} \
 }
 
 /**
@@ -3933,9 +3939,11 @@ _DW({                                               \
 
 #define gsDPSetCombine(muxs0, muxs1)    \
 {                                       \
+    { \
    (_SHIFTL(G_SETCOMBINE, 24,  8) |     \
     _SHIFTL(muxs0,         0, 24)),     \
     (unsigned int)(muxs1)               \
+} \
 }
 
 #define GCCc0w0(saRGB0, mRGB0, saA0, mA0)   \
@@ -4361,12 +4369,14 @@ _DW({                                                           \
 
 #define gsDPLoadTileGeneric(c, tile, uls, ult, lrs, lrt)    \
 {                                                           \
+    { \
    (_SHIFTL(c,   24,  8) |                                  \
     _SHIFTL(uls, 12, 12) |                                  \
     _SHIFTL(ult,  0, 12)),                                  \
    (_SHIFTL(tile, 24,  3) |                                 \
     _SHIFTL(lrs,  12, 12) |                                 \
     _SHIFTL(lrt,   0, 12))                                  \
+} \
 }
 
 #define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt)                  \
