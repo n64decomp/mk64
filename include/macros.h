@@ -1,6 +1,10 @@
 #ifndef _MACROS_H_
 #define _MACROS_H_
 
+#ifdef DEBUG
+#include "src/os/is_debug.h"
+#endif
+
 #ifndef __sgi
 #define GLOBAL_ASM(...)
 #endif

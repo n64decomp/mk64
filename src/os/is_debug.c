@@ -1,3 +1,4 @@
+#include "is_debug.h"
 #include "libultra_internal.h"
 #include "libc/stdarg.h"
 #include <string.h>
