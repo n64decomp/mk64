@@ -15,11 +15,9 @@ SAFE_C_FILES :=    \
     build/us/src/player_controller.o    \
     build/us/src/cpu_vehicles_camera_path.o    \
     build/us/src/profiler.o    \
-    build/us/src/render_player.o    \
     build/us/src/code_80086E70.o    \
     build/us/src/staff_ghosts.o    \
     build/us/src/gbiMacro.o    \
-    build/us/src/kart_dma.o    \
     build/us/src/math_util_2.o    \
     build/us/src/main.o    \
     build/us/src/data/some_data.o    \
@@ -39,7 +37,6 @@ SAFE_C_FILES :=    \
     build/us/src/buffers/trig_tables.o    \
     build/us/src/buffers/buffers.o    \
     build/us/src/buffers/random.o    \
-    build/us/src/buffers/trig_tables_bss.o    \
     build/us/src/buffers/memory_pool.o    \
     build/us/src/ending/credits.o    \
     build/us/src/ending/code_80280000.o    \
@@ -171,13 +168,17 @@ SAFE_C_FILES :=    \
     build/us/src/os/math/cosf.o    \
     build/us/src/os/math/llmuldiv.o    \
     build/us/src/os/math/sinf.o    \
-
-#    build/us/src/save.o    
-#    build/us/src/crash_screen.o    
-#    build/us/src/code_8006E9C0.o    
-#    build/us/src/audio/synthesis.o    
-#    build/us/src/code_80057C60.o    
-#    build/us/src/menus.o    
-#    build/us/src/render_objects.o    
-#    build/us/src/code_800AF9B0.o    
-#    build/us/src/update_objects.o    
+    build/us/src/render_player.o    \
+    build/us/src/audio/synthesis.o    \
+    build/us/src/kart_dma.o    \
+    build/us/src/save.o    \
+    build/us/src/crash_screen.o    \
+    build/us/src/code_8006E9C0.o    \
+    build/us/src/code_80057C60.o    \
+    build/us/src/render_objects.o    \
+    build/us/src/code_800AF9B0.o    \
+    build/us/src/update_objects.o    \
+    build/src/buffers/audio_heap.c  \
+    build/src/racing/math_util.c   \
+    build/src/audio/load.c \
+    build/src/audio/external.c
