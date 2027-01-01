@@ -11,8 +11,10 @@ glabel rspF3DBootStart
 glabel rspF3DBootEnd
 
 # 0x800D9040 D9C40-DB020
+.balign 16
 glabel gspF3DEXTextStart
-.incbin "bin/lib/PR/f3d/F3DEX.bin"
+.incbin "bin/lib/PR/f3d/F3DEX3_BrZ_NOC.code"
+.balign 16
 glabel gspF3DEXTextEnd
 
  # 0x800DA420 DB020-DC430
@@ -28,8 +30,10 @@ glabel rspAspMainEnd
 .section .data
 
 # 0x800F3D00 F4900-F5100
+.balign 16
 glabel gspF3DEXDataStart
-.incbin "bin/lib/PR/f3d/F3DEX_data.bin"
+.incbin "bin/lib/PR/f3d/F3DEX3_BrZ_NOC.data"
+.balign 16
 glabel gspF3DEXDataEnd
 
 # 0x800F4500 F5100-F5900

@@ -76,8 +76,9 @@ BASEROM := baserom.$(VERSION).z64
 #   f3dex_old - default, version 0.95. An early version of F3DEX.
 #   f3dex     - latest version of F3DEX, used on iQue and Lodgenet.
 #   f3dex2    - F3DEX2, currently unsupported.
+#   f3dex3    - F3DEX3, wip.
 # Note that 3/4 player mode uses F3DLX
-$(eval $(call validate-option,GRUCODE,f3dex_old f3dex f3dex2))
+$(eval $(call validate-option,GRUCODE,f3dex_old f3dex f3dex2 f3dex3))
 
 ifeq ($(GRUCODE),f3dex_old) # Fast3DEX 0.95
   DEFINES += F3DEX_GBI=1 F3D_OLD=1
@@ -85,6 +86,8 @@ else ifeq ($(GRUCODE),f3dex) # Fast3DEX 1.23
   DEFINES += F3DEX_GBI=1 F3DEX_GBI_SHARED=1
 else ifeq ($(GRUCODE),f3dex2) # Fast3DEX2
   DEFINES += F3DEX_GBI_2=1 F3DEX_GBI_SHARED=1
+else ifeq ($(GRUCODE),f3dex3) # Fast3DEX3
+  DEFINES += F3DEX_GBI=1 F3D_OLD=1 F3DEX3_GBI=1
 endif
 
 ifeq      ($(COMPILER),ido)
