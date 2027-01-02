@@ -2037,32 +2037,35 @@ void generate_collision_mesh(Gfx* addr, s8 surfaceType, u16 sectionId) {
         hi = gfx->words.w1;
         opcode = GFX_GET_OPCODE(lo);
 
-        if (opcode == (G_DL << 24)) {
-            // G_DL's hi contains an addr to another DL.
+        if (opcode == G_DL) {
             generate_collision_mesh((Gfx*) hi, surfaceType, sectionId);
 
-        } else if (opcode == (G_VTX << 24)) {
-            set_vtx_buffer(hi, (lo >> 10) & 0x3F, ((lo >> 16) & 0xFF) >> 1);
+        } else if (opcode == G_VTX) {
+            u32 numVertices = (lo >> 12) & 0xFF;
+            u32 bufferIndex = (lo >> 1) & 0x7F;
 
-        } else if (opcode == (G_TRI1 << 24)) {
-            D_8015F58C += 1;
+            set_vtx_buffer(hi, numVertices, bufferIndex);
+
+        } else if (opcode == G_TRI1) {
+            D_8015F58C++;
             set_vtx_from_triangle(hi, surfaceType, sectionId);
 
-        } else if (opcode == (G_TRI2 << 24)) {
+        } else if (opcode == G_TRI2) {
             D_8015F58C += 2;
             set_vtx_from_tri2(lo, hi, surfaceType, sectionId);
 
-        } else if (opcode == (G_QUAD << 24)) {
+        } else if (opcode == G_QUAD) {
             D_8015F58C += 2;
             set_vtx_from_quadrangle(hi, surfaceType, sectionId);
 
-        } else if (opcode == (G_ENDDL << 24)) {
+        } else if (opcode == G_ENDDL) {
             break;
         }
 
         gfx++;
     }
 }
+
 
 /**
  * Search for G_SETTILESIZE and set its args.
