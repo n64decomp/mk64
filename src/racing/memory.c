@@ -921,8 +921,14 @@ void unpack_triangle(Gfx* gfx, u8* args, UNUSED s8 arg2) {
         phi_a2 |= (temp_v0 & 3) * 8;
         phi_a3 = (temp_v0 >> 2) & 0x1F;
     }
+
+#ifdef F3DEX3_GBI
+    gfx[sGfxSeekPosition].words.w0 = ((u32)G_TRI1 << 24) | ((phi_a0 * 2) << 16) | ((phi_a2 * 2) << 8) | (phi_a3 * 2);
+    gfx[sGfxSeekPosition].words.w1 = 0;
+#else
     gfx[sGfxSeekPosition].words.w0 = ((uintptr_t) (uint8_t) G_TRI1 << 24);
     gfx[sGfxSeekPosition].words.w1 = ((phi_a0 * 2) << 16) | ((phi_a2 * 2) << 8) | (phi_a3 * 2);
+#endif
     sGfxSeekPosition++;
 }
 

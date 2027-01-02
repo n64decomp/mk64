@@ -566,7 +566,7 @@ $(BUILD_DIR)/assets/code/common_data/common_data.o: assets/code/common_data/comm
 %/course_textures.linkonly.c %/course_textures.linkonly.h: %/course_offsets.c
 	$(V)$(LINKONLY_GENERATOR) $(lastword $(subst /, ,$*))
 
-# Its unclear why this is necessary. Everything I undesrtand about `make` says that just
+# Its unclear why this is necessary. Everything I understand about `make` says that just
 # `$(BUILD_DIR)/%/course_displaylists.inc.o: %/course_textures.linkonly.h`
 # Should work identical to this. But in practice it doesn't :(
 COURSE_DISPLAYLIST_OFILES := $(foreach dir,$(COURSE_DIRS),$(BUILD_DIR)/$(dir)/course_displaylists.inc.o)

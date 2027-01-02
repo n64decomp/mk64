@@ -2037,35 +2037,39 @@ void generate_collision_mesh(Gfx* addr, s8 surfaceType, u16 sectionId) {
         hi = gfx->words.w1;
         opcode = GFX_GET_OPCODE(lo);
 
-        if (opcode == G_DL) {
+        if (opcode == (G_DL << 24)) {
             generate_collision_mesh((Gfx*) hi, surfaceType, sectionId);
 
-        } else if (opcode == G_VTX) {
+        } else if (opcode == (G_VTX << 24)) {
+#ifdef F3DEX3_GBI
             u32 numVertices = (lo >> 12) & 0xFF;
-            u32 bufferIndex = (lo >> 1) & 0x7F;
-
+            u32 bufferIndex = ((lo >> 1) & 0x7F) - numVertices;
             set_vtx_buffer(hi, numVertices, bufferIndex);
-
-        } else if (opcode == G_TRI1) {
-            D_8015F58C++;
+#else
+            set_vtx_buffer(hi, (lo >> 10) & 0x3F, ((lo >> 16) & 0xFF) >> 1);
+#endif
+        } else if (opcode == (G_TRI1 << 24)) {
+            D_8015F58C += 1;
+#ifdef F3DEX3_GBI
+            set_vtx_from_triangle(lo, surfaceType, sectionId);
+#else
             set_vtx_from_triangle(hi, surfaceType, sectionId);
-
-        } else if (opcode == G_TRI2) {
+#endif
+        } else if (opcode == (G_TRI2 << 24)) {
             D_8015F58C += 2;
             set_vtx_from_tri2(lo, hi, surfaceType, sectionId);
 
-        } else if (opcode == G_QUAD) {
+        } else if (opcode == (G_QUAD << 24)) {
             D_8015F58C += 2;
             set_vtx_from_quadrangle(hi, surfaceType, sectionId);
 
-        } else if (opcode == G_ENDDL) {
+        } else if (opcode == (G_ENDDL << 24)) {
             break;
         }
 
         gfx++;
     }
 }
-
 
 /**
  * Search for G_SETTILESIZE and set its args.
