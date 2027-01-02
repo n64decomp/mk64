@@ -2038,16 +2038,23 @@ void generate_collision_mesh(Gfx* addr, s8 surfaceType, u16 sectionId) {
         opcode = GFX_GET_OPCODE(lo);
 
         if (opcode == (G_DL << 24)) {
-            // G_DL's hi contains an addr to another DL.
             generate_collision_mesh((Gfx*) hi, surfaceType, sectionId);
 
         } else if (opcode == (G_VTX << 24)) {
+#ifdef F3DEX3_GBI
+            u32 numVertices = (lo >> 12) & 0xFF;
+            u32 bufferIndex = ((lo >> 1) & 0x7F) - numVertices;
+            set_vtx_buffer(hi, numVertices, bufferIndex);
+#else
             set_vtx_buffer(hi, (lo >> 10) & 0x3F, ((lo >> 16) & 0xFF) >> 1);
-
+#endif
         } else if (opcode == (G_TRI1 << 24)) {
             D_8015F58C += 1;
+#ifdef F3DEX3_GBI
+            set_vtx_from_triangle(lo, surfaceType, sectionId);
+#else
             set_vtx_from_triangle(hi, surfaceType, sectionId);
-
+#endif
         } else if (opcode == (G_TRI2 << 24)) {
             D_8015F58C += 2;
             set_vtx_from_tri2(lo, hi, surfaceType, sectionId);

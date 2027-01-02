@@ -276,6 +276,12 @@ void create_gfx_task_structure(void) {
     gGfxSPTask->task.t.flags = OS_TASK_DP_WAIT;
     gGfxSPTask->task.t.ucode_boot = rspF3DBootStart;
     gGfxSPTask->task.t.ucode_boot_size = ((u8*) rspF3DBootEnd - (u8*) rspF3DBootStart);
+
+    // Compile with f3dex3 microcode.
+#ifdef F3DEX3_GBI
+        gGfxSPTask->task.t.ucode = gspF3DEXTextStart;
+        gGfxSPTask->task.t.ucode_data = gspF3DEXDataStart;
+#else
     // The split-screen multiplayer racing state uses F3DLX which has a simple subpixel calculation.
     // Singleplayer race mode and all other game states use F3DEX.
     // http://n64devkit.square7.ch/n64man/ucode/gspF3DEX.htm
@@ -286,6 +292,7 @@ void create_gfx_task_structure(void) {
         gGfxSPTask->task.t.ucode = gspF3DLXTextStart;
         gGfxSPTask->task.t.ucode_data = gspF3DLXDataStart;
     }
+#endif
     gGfxSPTask->task.t.flags = 0;
     gGfxSPTask->task.t.flags = OS_TASK_DP_WAIT;
     gGfxSPTask->task.t.ucode_size = SP_UCODE_SIZE;

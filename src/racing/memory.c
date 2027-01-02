@@ -524,30 +524,35 @@ void decompress_vtx(CourseVtx* arg0, u32 vertexCount) {
 UNUSED void func_802A8844(void) {
 }
 
+
 void unpack_lights(Gfx* arg0, UNUSED u8* arg1, s8 arg2) {
-    UNUSED s32 pad;
     s32 a = (arg2 * 0x18) + 0x9000008;
     s32 b = (arg2 * 0x18) + 0x9000000;
-    Gfx macro[] = { gsSPNumLights(NUMLIGHTS_1) };
 
-    arg0[sGfxSeekPosition].words.w0 = macro->words.w0;
-    arg0[sGfxSeekPosition].words.w1 = macro->words.w1;
+    Gfx macro[] = {
+        gsSPNumLights(NUMLIGHTS_1),
+        gsSPLight((Light*) b, LIGHT_1),
+        gsSPLight((Light*) a, LIGHT_2),
+    };
 
+    arg0[sGfxSeekPosition].words.w0 = macro[0].words.w0;
+    arg0[sGfxSeekPosition].words.w1 = macro[0].words.w1;
     sGfxSeekPosition++;
-    arg0[sGfxSeekPosition].words.w0 = 0x3860010;
 
-    arg0[sGfxSeekPosition].words.w1 = a;
-
+    arg0[sGfxSeekPosition].words.w0 = macro[1].words.w0;
+    arg0[sGfxSeekPosition].words.w1 = macro[1].words.w1;
     sGfxSeekPosition++;
-    arg0[sGfxSeekPosition].words.w0 = 0x3880010;
-    arg0[sGfxSeekPosition].words.w1 = b;
+
+    arg0[sGfxSeekPosition].words.w0 = macro[2].words.w0;
+    arg0[sGfxSeekPosition].words.w1 = macro[2].words.w1;
     sGfxSeekPosition++;
 }
+
 
 void unpack_displaylist(Gfx* arg0, u8* args, UNUSED s8 opcode) {
     uintptr_t temp_v0 = args[sPackedSeekPosition++];
     uintptr_t temp_t7 = ((args[sPackedSeekPosition++]) << 8 | temp_v0) * 8;
-    arg0[sGfxSeekPosition].words.w0 = 0x06000000;
+    arg0[sGfxSeekPosition].words.w0 = G_DL << 24;
     // Segment seven addr
     arg0[sGfxSeekPosition].words.w1 = 0x07000000 + temp_t7;
     sGfxSeekPosition++;
@@ -856,35 +861,42 @@ void unpack_texture_off(Gfx* arg0, UNUSED u8* args, UNUSED s8 arg2) {
 }
 
 void unpack_vtx1(Gfx* gfx, u8* args, UNUSED s8 arg2) {
-    uintptr_t temp_t7;
-    uintptr_t temp_t7_2;
-
-    uintptr_t temp = args[sPackedSeekPosition++];
-    uintptr_t temp2 = ((args[sPackedSeekPosition++] << 8) | temp) * 0x10;
+    uintptr_t temp;
+    uintptr_t offset;
+    uintptr_t n;
+    uintptr_t v0;
 
     temp = args[sPackedSeekPosition++];
-    temp_t7 = temp & 0x3F;
-    temp = args[sPackedSeekPosition++];
-    temp_t7_2 = temp & 0x3F;
+    offset = ((args[sPackedSeekPosition++] << 8) | temp) * 0x10;
 
-    gfx[sGfxSeekPosition].words.w0 =
-        ((uintptr_t) (uint8_t) G_VTX << 24) | (temp_t7_2 * 2 << 16) | (((temp_t7 << 10) + ((0x10 * temp_t7) - 1)));
-    gfx[sGfxSeekPosition].words.w1 = 0x04000000 + temp2;
+    n = args[sPackedSeekPosition++] & 0x3F;
+    v0 = args[sPackedSeekPosition++] & 0x3F;
+
+    Gfx macro[] = {
+        gsSPVertex((Vtx*) (0x04000000 + offset), n, v0)
+    };
+
+    gfx[sGfxSeekPosition].words.w0 = macro->words.w0;
+    gfx[sGfxSeekPosition].words.w1 = macro->words.w1;
     sGfxSeekPosition++;
 }
 
 void unpack_vtx2(Gfx* gfx, u8* args, s8 arg2) {
-    uintptr_t temp_t9;
-    uintptr_t temp_v1;
-    uintptr_t temp_v2;
+    uintptr_t temp;
+    uintptr_t offset;
+    uintptr_t n;
 
-    temp_v1 = args[sPackedSeekPosition++];
-    temp_v2 = ((args[sPackedSeekPosition++] << 8) | temp_v1) * 0x10;
+    temp = args[sPackedSeekPosition++];
+    offset = ((args[sPackedSeekPosition++] << 8) | temp) * 0x10;
 
-    temp_t9 = arg2 - PG_VTX_BASE;
+    n = arg2 - PG_VTX_BASE;
 
-    gfx[sGfxSeekPosition].words.w0 = ((uintptr_t) (uint8_t) G_VTX << 24) | ((temp_t9 << 10) + (((temp_t9) * 0x10) - 1));
-    gfx[sGfxSeekPosition].words.w1 = 0x4000000 + temp_v2;
+    Gfx macro[] = {
+        gsSPVertex((Vtx*) (0x04000000 + offset), n, 0)
+    };
+
+    gfx[sGfxSeekPosition].words.w0 = macro->words.w0;
+    gfx[sGfxSeekPosition].words.w1 = macro->words.w1;
     sGfxSeekPosition++;
 }
 
@@ -909,8 +921,14 @@ void unpack_triangle(Gfx* gfx, u8* args, UNUSED s8 arg2) {
         phi_a2 |= (temp_v0 & 3) * 8;
         phi_a3 = (temp_v0 >> 2) & 0x1F;
     }
+
+#ifdef F3DEX3_GBI
+    gfx[sGfxSeekPosition].words.w0 = ((u32)G_TRI1 << 24) | ((phi_a0 * 2) << 16) | ((phi_a2 * 2) << 8) | (phi_a3 * 2);
+    gfx[sGfxSeekPosition].words.w1 = 0;
+#else
     gfx[sGfxSeekPosition].words.w0 = ((uintptr_t) (uint8_t) G_TRI1 << 24);
     gfx[sGfxSeekPosition].words.w1 = ((phi_a0 * 2) << 16) | ((phi_a2 * 2) << 8) | (phi_a3 * 2);
+#endif
     sGfxSeekPosition++;
 }
 
